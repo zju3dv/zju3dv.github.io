@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Agent∇Sim recovers executable physical models from observed dynamics using closed-loop, agent-guided optimization.">
+    <meta name="theme-color" content="#ffffff">
+    <title>Agent∇Sim | Closed-Loop Agentic Inverse Modeling of Physical Systems</title>
+    <link rel="icon" href="assets/agentsim-tab.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="styles.css">
+    <script src="interactions.js" defer></script>
+    <script src="masthead.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="wordmark" href="#main">Agent<span>∇</span>Sim</a>
+        <nav aria-label="On this page">
+          <a href="#video">Video</a>
+          <a href="#abstract">Abstract</a>
+          <a href="#method">Method</a>
+          <a href="#demos">Demos</a>
+          <a href="#citation">Citation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="paper-title">
+        <div class="hero-masthead">
+          <div class="hero-illustration">
+            <canvas id="masthead-motion" class="masthead-motion" aria-hidden="true"></canvas>
+          </div>
+          <div class="hero-intro shell">
+            <div class="hero-details">
+              <div class="hero-heading">
+                <div class="project-brand">
+                  <img src="assets/agentsim-mark.webp" width="276" height="252" alt="">
+                  <p class="project-name">Agent<span>∇</span>Sim</p>
+                </div>
+                <h1 class="paper-title" id="paper-title">Closed-Loop Agentic Inverse Modeling of Physical Systems</h1>
+              </div>
+              <div class="byline">
+                <ul class="author-list" aria-label="Authors">
+                  <li><a href="https://github.com/fightingff">Minghao Feng</a><sup>1,*</sup></li>
+                  <li><a href="https://github.com/huahuo359">Yuanhang Lei</a><sup>1,2,*,†</sup></li>
+                  <li>Weiran Shi<sup>1,*</sup></li>
+                  <li><a href="https://wclw1021.github.io/">Caoliwen Wang</a><sup>3</sup></li>
+                  <li><a href="https://github.com/hjr37">Jiarui Hu</a><sup>1</sup></li>
+                  <li class="author-row-start"><a href="https://shenyujun.github.io/">Yujun Shen</a><sup>4</sup></li>
+                  <li><a href="https://peterchencyc.com/">Peter Yichen Chen</a><sup>3</sup></li>
+                  <li><a href="https://csse.szu.edu.cn/staff/ruizhenhu/">Ruizhen Hu</a><sup>5</sup></li>
+                  <li><a href="https://siyuanhuang.com/">Siyuan Huang</a><sup>2</sup></li>
+                  <li><a href="https://person.zju.edu.cn/en/0093140">Hujun Bao</a><sup>1</sup></li>
+                  <li><a href="https://zhpcui.github.io/">Zhaopeng Cui</a><sup>1,‡</sup></li>
+                </ul>
+                <p class="author-notes"><span>* Equal Contribution</span><span>† Project Leader</span><span>‡ Corresponding Author</span></p>
+                <ol class="affiliation-logos" aria-label="Affiliations in author index order" role="list">
+                  <li><img src="assets/logo-zju.webp" width="79" height="79" alt="Zhejiang University" title="Zhejiang University"></li>
+                  <li><img src="assets/logo-bigai.webp" width="100" height="78" alt="Beijing Institute for General Artificial Intelligence" title="Beijing Institute for General Artificial Intelligence"></li>
+                  <li><img src="assets/logo-ubc.webp" width="59" height="77" alt="University of British Columbia" title="University of British Columbia"></li>
+                  <li><img src="assets/logo-ant.webp" width="59" height="76" alt="Ant Group" title="Ant Group"></li>
+                  <li><img src="assets/logo-szu.webp" width="78" height="78" alt="Shenzhen University" title="Shenzhen University"></li>
+                </ol>
+              </div>
+              <div class="paper-actions" role="group" aria-label="Project resources">
+                <a class="button resource-link" aria-disabled="true">arXiv</a>
+                <a class="button resource-link" aria-disabled="true">Paper</a>
+                <a class="button resource-link" aria-disabled="true">Code</a>
+                <a class="button resource-link" href="https://github.com/zju3dv/PhysStudio">PhysStudio</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-lead">
+          <div class="shell">
+            <section class="project-video" id="video" aria-label="Project video">
+              <figure class="feature-video">
+                <div class="video-frame">
+                  <video id="project-film" controls muted playsinline preload="metadata" poster="assets/demo-poster.webp" aria-label="AgentSim full demonstration video" width="1920" height="1080" src="assets/agentsim-demo.mp4">
+                    <track kind="captions" src="assets/agentsim-demo.en.vtt" srclang="en" label="English">
+                  </video>
+                  <button type="button" class="video-play project-play" aria-controls="project-film" aria-label="Play project video" hidden></button>
+                </div>
+              </figure>
+            </section>
+            <section class="abstract" id="abstract" aria-labelledby="abstract-title">
+              <h2 id="abstract-title">Abstract</h2>
+              <p>Automated inverse modeling of physical systems aims to recover executable physical models that faithfully reproduce observed dynamics. Agentic approaches can construct executable simulation programs without ensuring accurate physical reconstruction, while gradient-based optimization with differentiable simulation remains sensitive to initialization and cannot directly handle discrete physical configurations. We introduce Agent∇Sim, a closed-loop agentic inverse modeling framework in which the agent acts as an autonomous optimizer for inverse physics. The agent develops a reusable library of physical systems and uses simulation feedback and optimization history to coordinate physical modeling with numerical optimization. It adaptively revises physical configurations, selects optimization variables and starting points, and coordinates numerical exploration with gradient-based refinement. Candidate solutions are verified through full forward simulation, with experience memory guiding subsequent optimization and recovery. Experiments spanning rigid-body and deformable-body dynamics, wind-driven interactions, and thermomechanical processes demonstrate accurate physical reconstruction, improved optimization robustness, and state-of-the-art performance on multiple benchmarks.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="method" aria-labelledby="method-title">
+        <section class="overview layout-grid" id="overview" aria-labelledby="overview-title">
+          <div class="overview-text">
+            <div class="overview-heading">
+              <h2 id="overview-title">From Observed Motion To Executable Physics</h2>
+            </div>
+            <div class="overview-copy">
+              <p>Agent∇Sim treats inverse physics as a closed-loop optimization problem. An agent uses a <a href="#physics-solvers">library of physical systems</a> to initialize a simulation, then adapts its configuration and optimization strategy based on discrepancies between observation and simulation.</p>
+              <p>The agent coordinates numerical exploration with gradient-based refinement and verifies candidate solutions through full forward simulation. Its memory of earlier trials guides subsequent decisions and recovery.</p>
+            </div>
+          </div>
+          <figure class="overview-figure">
+            <div class="video-frame">
+              <video id="teaser-motion" controls muted playsinline loop preload="none" width="1920" height="1074"
+                poster="assets/teaser.webp" src="assets/teaser-motion.mp4" aria-label="Observed and simulated motion in four physical systems"></video>
+              <button type="button" class="video-play teaser-play" aria-controls="teaser-motion" aria-label="Play overview video" hidden></button>
+            </div>
+            <figcaption>Agent∇Sim recovers executable physical systems from observed motion across rigid, deformable, wind-driven, and melting scenes.</figcaption>
+          </figure>
+        </section>
+
+        <div class="section-heading method-heading layout-grid">
+          <h2 id="method-title">Optimization Loop</h2>
+          <p>Simulation feedback guides the physical configuration, variable selection, and refinement.</p>
+        </div>
+        <figure class="diagram">
+          <img src="assets/pipeline.webp" width="1750" height="737" loading="lazy" alt="Pipeline from a physical system library through model initialization, agent-guided optimization, simulation feedback, and outcome verification.">
+        </figure>
+        <dl class="method-steps layout-grid">
+          <div><dt>Initialize</dt><dd>Select and configure a physical system for the observation.</dd></div>
+          <div><dt>Explore And Refine</dt><dd>Choose variables and starting points, then combine numerical exploration with gradient-based refinement.</dd></div>
+          <div><dt>Verify And Recover</dt><dd>Run full forward simulation. Use its result and past trials to choose the next step.</dd></div>
+        </dl>
+
+        <section class="physics-library" id="physics-solvers" aria-labelledby="physics-solvers-title">
+          <div class="section-heading">
+            <h3 id="physics-solvers-title">Physics Library</h3>
+            <p class="group-description"><a href="https://github.com/zju3dv/PhysStudio">PhysStudio</a> is our open-source library for forward physics simulation.</p>
+          </div>
+          <div class="media-grid layout-grid">
+            <figure>
+              <video controls muted loop playsinline preload="none" width="800" height="450" aria-label="An electromagnetic crane moves magnetic rigid bodies"
+                poster="assets/physstudio/magnetic_crane.webp"
+                src="assets/physstudio/magnetic_crane.mp4"></video>
+              <figcaption><strong>Magnetic Rigid Bodies</strong><span>An electromagnetic crane picks up and moves rigid objects.</span></figcaption>
+            </figure>
+            <figure>
+              <video controls muted loop playsinline preload="none" width="800" height="450" aria-label="Two deformable thin-film bubbles collide"
+                poster="assets/physstudio/bubble_collision.webp"
+                src="assets/physstudio/bubble_collision.mp4"></video>
+              <figcaption><strong>Thin-Film Bubbles</strong><span>Two bubbles deform during a collision.</span></figcaption>
+            </figure>
+            <figure>
+              <video controls muted loop playsinline preload="none" width="800" height="500" aria-label="Flowing water erodes a sand dam"
+                poster="assets/physstudio/breach.webp"
+                src="assets/physstudio/breach.mp4"></video>
+              <figcaption><strong>Water And Sand</strong><span>Flow overtops and erodes a sand dam.</span></figcaption>
+            </figure>
+            <figure>
+              <video controls muted loop playsinline preload="none" width="800" height="500" aria-label="An ice arch melts under local heating"
+                poster="assets/physstudio/arch.webp"
+                src="assets/physstudio/arch.mp4"></video>
+              <figcaption><strong>Ice Melting</strong><span>An ice arch thaws under local heating.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+      </section>
+
+      <section class="section demonstrations" id="demos" aria-labelledby="demos-title">
+        <div class="shell">
+          <div class="section-heading">
+            <h2 id="demos-title">Demonstrations</h2>
+          </div>
+          <section class="demo-group real-world" id="real-world" aria-labelledby="real-world-title">
+            <h3 id="real-world-title">Real-World Reconstruction</h3>
+            <div class="media-grid featured-case layout-grid">
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/real-world-airflow.webp" aria-label="Observed wind-driven motion, simulation, and airflow visualization" width="1280" height="596" src="assets/real-world-airflow.mp4"></video>
+                <figcaption><strong>Wind-Driven Motion</strong><span>Observation, Simulation, And Recovered Airflow</span></figcaption>
+              </figure>
+            </div>
+            <h4 class="case-title">Melting Ice</h4>
+            <div class="media-grid comparison-grid layout-grid">
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/ice-observed.webp" aria-label="Observed ice melting in water" width="724" height="720" src="assets/ice-observed.mp4"></video>
+                <figcaption><strong>Observed</strong></figcaption>
+              </figure>
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/ice-simulated.webp" aria-label="Simulated ice melting in water" width="724" height="720" src="assets/ice-simulated.mp4"></video>
+                <figcaption><strong>Simulation</strong></figcaption>
+              </figure>
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/ice-rendered.webp" aria-label="Appearance-enhanced rendering of the melting simulation" width="768" height="768" src="assets/ice-rendered.mp4"></video>
+                <figcaption><strong>Enhanced Rendering</strong></figcaption>
+              </figure>
+            </div>
+            <p class="group-note">MiniMax H3 enhances the rendering of the ice-melting simulation.</p>
+          </section>
+
+          <section class="demo-group" id="interventions" aria-labelledby="interventions-title">
+            <h3 id="interventions-title">Physical Interventions</h3>
+            <p class="group-description">Change parameters or conditions and rerun the recovered simulation.</p>
+            <div class="media-grid layout-grid">
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/cradle-impact.webp" aria-label="Newton's cradle with a modified release angle" width="1280" height="596" src="assets/cradle-impact.mp4"></video>
+                <figcaption><strong>Newton’s Cradle</strong><span>Modified Release Angle</span></figcaption>
+              </figure>
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/pulley-load.webp" aria-label="Pulley load resimulation" width="1280" height="596" src="assets/pulley-load.mp4"></video>
+                <figcaption><strong>Pulley Load</strong><span>Modified Load</span></figcaption>
+              </figure>
+            </div>
+            <h4 class="case-title">Domino Friction</h4>
+            <div class="media-grid comparison-grid layout-grid">
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/domino-observed.webp" aria-label="Observed domino motion" width="640" height="360" src="assets/domino-observed.mp4"></video>
+                <figcaption><strong>Observed</strong></figcaption>
+              </figure>
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/domino-simulated.webp" aria-label="Simulated domino motion" width="640" height="360" src="assets/domino-simulated.mp4"></video>
+                <figcaption><strong>Simulation</strong></figcaption>
+              </figure>
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/domino-resimulated.webp" aria-label="Domino resimulation with lower contact friction" width="640" height="360" src="assets/domino-resimulated.mp4"></video>
+                <figcaption><strong>Resimulation</strong><span>Lower Contact Friction</span></figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="demo-group" id="source-recovery" aria-labelledby="source-recovery-title">
+            <h3 id="source-recovery-title">Source Recovery</h3>
+            <p class="group-description">Recover wind and heat sources from observed motion.</p>
+            <div class="media-grid layout-grid">
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/wind-recovery.webp" aria-label="Wind source recovery on DiffWind" width="1280" height="596" src="assets/wind-recovery.mp4"></video>
+                <figcaption><strong>Wind Source Recovery</strong><span>DiffWind</span></figcaption>
+              </figure>
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/heat-recovery.webp" aria-label="Heat source recovery on MeGAS" width="1280" height="596" src="assets/heat-recovery.mp4"></video>
+                <figcaption><strong>Heat Source Recovery</strong><span>MeGAS</span></figcaption>
+              </figure>
+            </div>
+            <details class="comparison-figure">
+              <summary>Source Recovery Comparison</summary>
+              <figure>
+                <img src="assets/hidden-sources.webp" width="1650" height="782" loading="lazy" alt="Wind-driven and thermal examples comparing recovered airflow or temperatures and observed motion with baseline methods.">
+                <figcaption>Recovered airflow and temperature fields alongside observed motion and baseline reconstructions.</figcaption>
+              </figure>
+            </details>
+          </section>
+
+          <section class="demo-group" id="deformable-motion" aria-labelledby="deformable-motion-title">
+            <h3 id="deformable-motion-title">Deformable Motion</h3>
+            <p class="group-description">Reconstruct deformation from video and predict subsequent motion.</p>
+            <div class="media-grid layout-grid">
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/vid2sim-motion.webp" aria-label="Deformable motion reconstruction on Vid2Sim" width="1280" height="596" src="assets/vid2sim-motion.mp4"></video>
+                <figcaption><strong>Motion Reconstruction</strong><span>Vid2Sim</span></figcaption>
+              </figure>
+              <figure>
+                <video controls muted loop playsinline preload="none" poster="assets/phystwin-motion.webp" aria-label="Deformable motion prediction on PhysTwin" width="1280" height="596" src="assets/phystwin-motion.mp4"></video>
+                <figcaption><strong>Reconstruction And Prediction</strong><span>PhysTwin</span></figcaption>
+              </figure>
+            </div>
+            <details class="comparison-figure">
+              <summary>Deformable Motion Comparison</summary>
+              <figure>
+                <img src="assets/deformable.webp" width="1450" height="613" loading="lazy" alt="PhysTwin examples comparing deformable-body predictions across methods and with observations.">
+                <figcaption>Deformable-body predictions compared with the observed interactions and baseline methods.</figcaption>
+              </figure>
+            </details>
+          </section>
+        </div>
+      </section>
+
+      <section class="section shell citation layout-grid" id="citation" aria-labelledby="citation-title">
+        <div class="citation-heading">
+          <h2 id="citation-title">BibTeX</h2>
+          <button class="button button-secondary copy-button" type="button" hidden>Copy BibTeX</button>
+        </div>
+        <pre tabindex="0"><code id="bibtex">@misc{feng2026agentsim,
+  title  = {{Agent$\nabla$Sim}: Closed-Loop Agentic Inverse Modeling of Physical Systems},
+  author = {Feng, Minghao and Lei, Yuanhang and Shi, Weiran and Wang, Caoliwen
+            and Hu, Jiarui and Shen, Yujun and Chen, Peter Yichen and Hu, Ruizhen
+            and Huang, Siyuan and Bao, Hujun and Cui, Zhaopeng},
+  year   = {2026}
+}</code></pre>
+        <span class="visually-hidden" id="copy-status" role="status"></span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-row">
+        <a class="wordmark" href="#main">Agent<span>∇</span>Sim</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,225 @@
+WEBVTT
+
+00:00.000 --> 00:02.920
+In this video, we introduce Agent Nabla
+Sim:
+
+00:02.920 --> 00:06.450
+Closed-Loop Agentic Inverse Modeling of
+Physical Systems.
+
+00:06.953 --> 00:10.683
+Given visual observations of dynamic
+phenomena, inverse physical
+
+00:10.683 --> 00:14.943
+modeling aims to recover executable
+physical systems—including material
+
+00:14.943 --> 00:19.453
+properties and driving sources—that
+faithfully reproduce the observed dynamics.
+
+00:19.933 --> 00:22.353
+Existing approaches face complementary limitations.
+
+00:22.353 --> 00:27.333
+Agentic methods such as Code as Worlds
+generate executable scenes,
+
+00:27.333 --> 00:30.733
+but physical parameters and motion
+can diverge from observations.
+
+00:30.733 --> 00:35.193
+Meanwhile, differentiable simulation
+methods like PhysTwin and DiffWind
+
+00:35.193 --> 00:37.173
+remain sensitive to initialization
+
+00:37.173 --> 00:39.463
+and cannot directly handle discrete
+configurations.
+
+00:39.887 --> 00:41.937
+This motivates our central question:
+
+00:41.937 --> 00:45.887
+How can an agent serve as an autonomous
+optimizer for inverse physics,
+
+00:45.887 --> 00:49.727
+recovering executable physical systems
+through simulation feedback?
+
+00:49.933 --> 00:54.803
+Agent Nabla Sim selects a physical system
+from a reusable library and evaluates
+
+00:54.803 --> 00:59.443
+spatiotemporal residuals. Guided by
+simulation feedback and experience memory,
+
+00:59.443 --> 01:03.593
+the agent coordinates numerical
+exploration with gradient-based refinement,
+
+01:03.593 --> 01:06.963
+verifying every candidate through full
+forward simulation.
+
+01:07.433 --> 01:09.493
+We now show some results of our work.
+
+01:09.637 --> 01:11.767
+First, real-world scenes.
+
+01:12.263 --> 01:16.973
+From monocular real-world videos, Agent
+Nabla Sim recovers both wind-driven
+
+01:16.973 --> 01:19.663
+deformation and the underlying airflow
+field.
+
+01:20.153 --> 01:24.313
+For melting ice cream, our model
+reproduces softening and viscous spreading.
+
+01:24.313 --> 01:29.233
+From here onward, we use MiniMax H3 only
+to enhance appearance from simulation.
+
+01:29.553 --> 01:33.103
+For ice melting in water, our physical
+simulation closely captures
+
+01:33.103 --> 01:37.363
+phase-change melting and surface spreading
+across the observed melting stages.
+
+01:37.677 --> 01:41.367
+In contact reconstruction, the recovered
+rigid-body model faithfully
+
+01:41.367 --> 01:44.697
+reproduces sequential collisions along the
+domino row.
+
+01:44.933 --> 01:48.593
+For Newton’s cradle, our recovered impact
+model accurately captures
+
+01:48.593 --> 01:50.843
+momentum transfer across the spheres.
+
+01:51.353 --> 01:54.643
+Lowering the release angle from 68 to 40
+degrees directly
+
+01:54.643 --> 01:56.133
+predicts a gentler swing.
+
+01:56.610 --> 02:00.210
+In the pulley system, we first recover the
+coupled dynamics
+
+02:00.210 --> 02:01.720
+under the 100-gram load.
+
+02:02.220 --> 02:06.240
+Varying the left load to 90 and 110 grams
+produces physically
+
+02:06.240 --> 02:08.240
+consistent pulley displacements.
+
+02:08.710 --> 02:12.290
+In the counterweight system, our model
+reconstructs the coupled
+
+02:12.290 --> 02:14.010
+vertical motion of both masses.
+
+02:14.510 --> 02:18.900
+Adding 4.5 grams to the left mass yields
+the expected downward
+
+02:18.900 --> 02:20.820
+acceleration under resimulation.
+
+02:21.300 --> 02:25.240
+In a second domino arrangement, our
+contact model closely matches
+
+02:25.240 --> 02:26.860
+the observed toppling wave.
+
+02:27.353 --> 02:31.263
+Reducing contact friction alters
+inter-domino sliding and accelerates
+
+02:31.263 --> 02:32.663
+the toppling propagation.
+
+02:33.153 --> 02:35.223
+Next, hidden-source recovery.
+
+02:35.710 --> 02:39.810
+On DiffWind, Agent Nabla Sim jointly
+recovers hidden wind sources
+
+02:39.810 --> 02:42.330
+and material properties across six scenes.
+
+02:42.567 --> 02:47.187
+On MeGAS, our framework recovers hidden
+heat sources, surface temperatures,
+
+02:47.187 --> 02:50.057
+and melting across four thermomechanical
+scenes.
+
+02:50.583 --> 02:53.093
+Finally, benchmark comparisons.
+
+02:55.067 --> 02:58.727
+On the Vid2Sim dataset, the first sequence
+shows more accurate
+
+02:58.727 --> 03:02.377
+deformation and boundary alignment than
+the Vid2Sim baseline,
+
+03:02.377 --> 03:06.897
+followed by consistent reconstructions
+across six additional deformable objects.
+
+03:11.333 --> 03:14.983
+On the PhysTwin dataset, two groups of
+deformable interactions compare
+
+03:14.983 --> 03:19.043
+our method against PhysTwin and Boba,
+demonstrating higher fidelity
+
+03:19.043 --> 03:23.043
+during observed interactions and stronger
+generalization to future prediction.
+
+03:29.633 --> 03:33.403
+On the DiffWind dataset, synchronized
+comparisons across six views
+
+03:33.403 --> 03:37.533
+show more accurate wind-driven motion
+recovery than the DiffWind baseline.
+
+03:38.510 --> 03:41.930
+Overall, Agent Nabla Sim enables
+closed-loop inverse modeling
+
+03:41.930 --> 03:45.530
+across diverse physical systems. Thank you
+for watching.

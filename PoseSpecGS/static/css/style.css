@@ -176,7 +176,7 @@ header sup { color:var(--accent); font-size:.8em; line-height:0; font-weight:700
 @media(max-width:620px) {
   .resources { gap:6px; }
   .resources a, .resources button { font-size:15px; gap:4px; padding:8px 12px; }
-  .resources button { display:grid; grid-template-columns:auto auto; justify-items:center; gap:1px 4px; }
+  .resources :is(a, button):has(small) { display:grid; grid-template-columns:auto auto; justify-items:center; gap:1px 4px; }
   .resources small { grid-column:1 / -1; font-size:12px; }
 }
 @media(max-width:359px) {

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <linearGradient id="line"><stop stop-color="#6389eb"/><stop offset=".45" stop-color="#8a58dc"/><stop offset="1" stop-color="#11a79a"/></linearGradient>
+    <g id="cam" stroke="currentColor" stroke-linejoin="round" stroke-width="1.55">
+      <path d="M-13 -2 11 -14 16 7 -8 16Z" fill="currentColor" fill-opacity=".08"/>
+      <path d="M-13 -2 0 -18 11 -14M-8 16 0 -18 16 7"/>
+      <path d="M-6 -6 -11 -10 -2 -13Z" fill="currentColor"/>
+      <circle cy="-18" r="2" fill="currentColor"/>
+    </g>
+  </defs>
+  <g stroke="#8facc7" stroke-width=".85" stroke-linecap="round" fill="none">
+    <path d="M26 73h12m-6-6v12m528-6h12m-6-6v12M26 367h12m-6-6v12m528-6h12m-6-6v12" opacity=".72"/>
+    <ellipse cx="300" cy="250" rx="270" ry="100" transform="rotate(-17 300 250)" stroke="url(#line)" opacity=".52"/>
+    <ellipse cx="300" cy="250" rx="270" ry="100" transform="rotate(17 300 250)" stroke="url(#line)" stroke-dasharray="3 5" opacity=".72"/>
+    <ellipse cx="300" cy="250" rx="245" ry="167" transform="rotate(-28 300 250)" stroke="url(#line)" opacity=".35" stroke-dasharray="1 5"/>
+    <path d="M93 148 330 308M512 126 289 324M62 322 280 221M520 353 320 241" stroke="url(#line)" opacity=".57" stroke-dasharray="2 5"/>
+  </g>
+  <g color="#4676dd"><use href="#cam" transform="translate(107 157) rotate(-38) scale(1.22)"/><circle cx="49" cy="301" r="4" fill="currentColor" opacity=".76"/></g>
+  <g color="#8656ca"><use href="#cam" transform="translate(489 142) rotate(56) scale(1.15)"/><circle cx="389" cy="67" r="3" fill="currentColor"/></g>
+  <g color="#00998d"><use href="#cam" transform="translate(515 322) rotate(100) scale(1.08)"/><circle cx="552" cy="224" r="3.2" fill="currentColor"/></g>
+  <g color="#6d7f9b"><use href="#cam" transform="translate(83 332) rotate(-80) scale(.94)"/><circle cx="156" cy="126" r="2.4" fill="currentColor"/></g>
+</svg>

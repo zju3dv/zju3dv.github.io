@@ -4,207 +4,431 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PoseSpecGS: Pose-Aligned Multimodal Gaussian Splatting with Spectrum-Response Rendering</title>
-  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <meta name="description" content="PoseSpecGS aligns cameras across modalities and renders novel views from a shared 3D Gaussian scene without synchronized frames or known cross-sensor extrinsics.">
+  <link rel="icon" href="static/icons/mark.svg">
+  <link rel="preload" href="static/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/style.css">
+  <script src="static/js/page.js" defer></script>
 </head>
 <body id="home">
-  <nav aria-label="Page sections">
-    <a class="brand" href="#home">PoseSpec<span>GS</span></a>
-    <button id="menu" aria-expanded="false" aria-controls="links">Menu ☰</button>
-    <div id="links">
-      <a href="#home">Home</a>
-      <a href="#abstract">Abstract</a>
-      <a href="#video">Video</a>
-      <a href="#method">Method</a>
-      <a href="#results">Results</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <div class="shell nav-row">
+      <a href="#home" class="brand"><img src="static/icons/mark.svg" width="36" height="32" alt="">PoseSpecGS</a>
+      <button id="menu" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+      <div id="links">
+        <a href="#abstract">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#transfer">Transfer</a>
+      </div>
+      <a href="#video" class="watch"><svg aria-hidden="true" class="play" viewBox="0 0 18 18"><path fill="currentColor" d="M4 2.8q0-1 1-.5l10 6q1 .7 0 1.4l-10 6q-1 .5-1-.5z"/></svg> Watch video</a>
     </div>
   </nav>
-  <header>
-    <h1><span class="wordmark"><i aria-hidden="true"></i>Pose<span>SpecGS</span></span>
-      Pose-Aligned Multimodal Gaussian Splatting with Spectrum-Response Rendering</h1>
-    <div class="authors" aria-label="Authors">
-      <span><a href="https://academic.tao-cheng.cc/">Tao Cheng</a><sup>*</sup>,</span>
-      <span><a href="https://github.com/Leo11-strive">Xingxuan Li</a><sup>*</sup>,</span>
-      <span><a href="https://github.com/huahuo359">Yuanhang Lei</a><sup>‡</sup>,</span>
-      <span>Weiran Shi,</span>
-      <span>Minghao Feng,</span>
-      <span><a href="https://github.com/YZsZY">Zesong Yang</a>,</span>
-      <span><a href="http://www.cad.zju.edu.cn/home/bao/">Hujun Bao</a>,</span>
-      <span><a href="https://zhpcui.github.io/">Zhaopeng Cui</a><sup>†</sup></span>
-    </div>
-    <p class="affiliation-line">State Key Laboratory of CAD&amp;CG, Zhejiang University</p>
-    <p class="contribution-note">
-      <span>* denotes equal contribution</span>
-      <span>‡ denotes Project Lead</span>
-      <span>† denotes Corresponding Author</span>
-    </p>
-    <div class="resources">
-      <a href="https://arxiv.org/abs/2612.22300" target="_blank" rel="noopener noreferrer"><img src="static/icons/arxiv.svg" alt="">arXiv</a>
-      <button disabled title="Hugging Face Papers" aria-label="HF on Hugging Face Papers, coming soon"><img src="static/icons/huggingface.svg" alt="">HF <small>Coming soon</small></button>
-      <a href="https://github.com/zju3dv/PoseSpecGS" target="_blank" rel="noopener noreferrer"><img src="static/icons/github.svg" alt="">Code <small>Coming soon</small></a>
-    </div>
-    <p class="summary text-block"><strong>TL;DR</strong> We introduce PoseSpecGS, a Gaussian splatting framework for multimodal novel-view synthesis, with Spectrum-Response Rendering for shared scene modeling and Cross-Modal Alignment for camera registration and pose refinement.</p>
-  </header>
-  <main>
-    <figure class="teaser">
-      <a class="float-module" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/teaser.webp"><img src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/teaser.webp" width="2300" height="896" alt="RGB, near-infrared, multispectral, and monochrome observations of plants and corresponding novel views."></a>
-      <figcaption>PoseSpecGS synthesizes multimodal novel views from RGB, near-infrared, multispectral, and monochrome observations. We do not require synchronized frame correspondences or known cross-sensor extrinsics.</figcaption>
-    </figure>
-    <section id="abstract">
-      <h2>Abstract</h2>
-      <div class="prose">
-        <p>Multimodal novel-view synthesis aims to reconstruct a unified scene representation from images acquired by sensors with distinct image-formation characteristics. However, modality-dependent appearance and inaccurate camera poses hinder learning a compact, reusable representation. We present PoseSpecGS, a pose-aligned Gaussian splatting method with spectrum-response rendering for multimodal novel-view synthesis.</p>
-        <p>Inspired by sensor spectral responses, we first introduce Spectrum-Response Rendering, which synthesizes modality-specific images from alpha-composited shared Gaussian spectral features using compact modality-channel response operators. To address pose inaccuracies, we further introduce Cross-Modal Alignment, which registers auxiliary-modality cameras to an RGB structure-from-motion backbone and jointly refines their poses and scene parameters using RGB-guided reprojection consistency, without known rig extrinsics or synchronized frame correspondences.</p>
-        <p>The representation supports static and time-conditioned multimodal reconstruction. Moreover, shared response operators pretrained across scenes enable zero-shot one-to-multimodal transfer under RGB-only supervision. Experiments demonstrate state-of-the-art reconstruction quality on the evaluated benchmarks, with reduced model storage and fewer training iterations.</p>
+  <main id="main">
+    <header class="hero">
+      <div class="shell hero-layout">
+        <div class="identity">
+          <div class="eyebrow"><i aria-hidden="true"></i> <span>ZJU3DV</span><b></b>December 2026</div>
+          <h1><span class="wordmark">Pose<span>SpecGS</span></span><span class="sr">: </span><span class="titletext">Pose-Aligned Multimodal Gaussian Splatting <span>with Spectrum-Response Rendering</span></span></h1>
+          <div class="authors" aria-label="Authors">
+            <div><span><a href="https://academic.tao-cheng.cc/">Tao Cheng</a><sup>*</sup></span>
+        <span><a href="https://github.com/Leo11-strive">Xingxuan Li</a><sup>*</sup></span>
+        <span><a href="https://github.com/huahuo359">Yuanhang Lei</a><sup>‡</sup></span>
+        <span>Weiran Shi</span></div>
+            <div><span>Minghao Feng</span>
+        <span><a href="https://github.com/YZsZY">Zesong Yang</a></span>
+        <span><a href="http://www.cad.zju.edu.cn/home/bao/">Hujun Bao</a></span>
+        <span><a href="https://zhpcui.github.io/">Zhaopeng Cui</a><sup>†</sup></span></div>
+          </div>
+          <p class="affiliation">State Key Laboratory of CAD&amp;CG, Zhejiang University</p>
+          <div class="credits"><span><sup>*</sup> Equal contribution</span><span><sup>‡</sup> Project lead</span><span><sup>†</sup> Corresponding author</span></div>
+          <div class="resources">
+            <a class="primary" href="https://arxiv.org/abs/2612.22300" target="_blank" rel="noopener noreferrer"><img src="static/icons/arxiv.svg" alt="">arXiv <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+            <button type="button" disabled title="Hugging Face Papers" aria-label="HF (Hugging Face Papers) coming soon"><img src="static/icons/huggingface.svg" alt="">HF<small>Coming soon</small></button>
+            <a class="code" href="https://github.com/zju3dv/PoseSpecGS" target="_blank" rel="noopener noreferrer" title="Open the repository on GitHub"><img src="static/icons/github.svg" alt="">Code<small>Coming soon</small><svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+          </div>
+        </div>
+        <figure class="scene" aria-label="Gaussian representation and novel views from the paper">
+          <div class="viewport">
+            <div class="model" id="gaussians">
+              <img class="orbits" src="static/icons/orbits.svg" alt="">
+              <img fetchpriority="high" class="splats" src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/scene-gaussians.webp" width="2508" height="1842" alt="Gaussian representation of three potted plants from the PoseSpecGS teaser.">
+            </div>
+            <figure id="rgb-view" class="view-image" hidden><img src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/scene-rgb.webp" loading="lazy" alt="Novel RGB view of the plants"><figcaption>RGB</figcaption></figure>
+            <figure id="nir-view" class="view-image" hidden><img src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/scene-nir_colorized.webp" loading="lazy" alt="Near-infrared · false color view of the plants"><figcaption>Near-infrared · false color</figcaption></figure>
+            <figure id="ms-view" class="view-image" hidden><img src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/scene-ms_colorized.webp" loading="lazy" alt="Multispectral · false color view of the plants"><figcaption>Multispectral · false color</figcaption></figure>
+            <figure id="mono-view" class="view-image" hidden><img src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/scene-mono.webp" loading="lazy" alt="Monochrome view of the plants"><figcaption>Monochrome</figcaption></figure>
+          </div>
+          <div role="group" aria-label="View the scene in different modalities" class="modes switch">
+            <button type="button" aria-pressed="true" aria-controls="gaussians"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m10 1 8 4.5v9L10 19l-8-4.5v-9L10 1Zm0 18v-9l8-4.5M2 5.5l8 4.5"/></svg>Gaussians</button>
+            <button type="button" aria-pressed="false" aria-controls="rgb-view"><i></i>RGB</button>
+            <button type="button" aria-pressed="false" aria-controls="nir-view"><i></i>NIR</button>
+            <button type="button" aria-pressed="false" aria-controls="ms-view" title="Multispectral"><i></i>MS</button>
+            <button type="button" aria-pressed="false" aria-controls="mono-view"><i></i>Mono</button>
+          </div>
+        </figure>
+      </div>
+    </header>
+
+    <section class="band" id="abstract">
+      <div class="shell">
+        <div class="row intro">
+          <div class="section-title"><span class="n">01</span><h2>Overview</h2></div>
+          <div class="intro-copy">
+            <p>PoseSpecGS aligns images from different sensors to reconstruct <strong>a single 3D Gaussian scene</strong>. It renders new views across modalities without synchronized frames or known cross-sensor extrinsics.</p>
+            <details><summary><span>Full abstract</span></summary>
+              <div class="prose">
+<p>Multimodal novel-view synthesis aims to reconstruct a unified scene representation from images acquired by sensors with distinct image-formation characteristics. However, modality-dependent appearance and inaccurate camera poses hinder learning a compact, reusable representation. We present PoseSpecGS, a pose-aligned Gaussian splatting method with spectrum-response rendering for multimodal novel-view synthesis.</p>
+<p>Inspired by sensor spectral responses, we first introduce Spectrum-Response Rendering, which synthesizes modality-specific images from alpha-composited shared Gaussian spectral features using compact modality-channel response operators. To address pose inaccuracies, we further introduce Cross-Modal Alignment, which registers auxiliary-modality cameras to an RGB structure-from-motion backbone and jointly refines their poses and scene parameters using RGB-guided reprojection consistency, without known rig extrinsics or synchronized frame correspondences.</p>
+<p>The representation supports static and time-conditioned multimodal reconstruction. Moreover, shared response operators pretrained across scenes enable zero-shot one-to-multimodal transfer under RGB-only supervision. Experiments demonstrate state-of-the-art reconstruction quality on the evaluated benchmarks, with reduced model storage and fewer training iterations.</p>
+</div>
+            </details>
+          </div>
+        </div>
+        <figure class="plate teaser">
+          <a class="zoom" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/teaser.webp" aria-label="Enlarge the overview figure"><img alt="RGB, near-infrared, multispectral, and monochrome observations of plants and corresponding novel views." decoding="async" height="896" loading="lazy" src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/teaser.webp" width="2300"/><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span></a>
+        </figure>
       </div>
     </section>
-    <section id="video">
-      <h2>Video</h2>
-      <video class="video-slot float-module" controls playsinline preload="none" poster="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/video-poster.jpg" width="1920" height="1080" aria-label="PoseSpecGS overview">
-        <source src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/PoseSpecGS_for_webpage.mp4" type="video/mp4">
-        <a href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/PoseSpecGS_for_webpage.mp4">Download video</a>
-      </video>
+
+    <section id="video" class="shell">
+      <div class="heading"><div class="section-title"><span class="n">02</span><h2>Video</h2></div>
+      <a class="textlink" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/PoseSpecGS_for_webpage.mp4" target="_blank" rel="noopener noreferrer">Open video <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+      <video aria-label="PoseSpecGS overview" class="movie" controls="" height="1080" playsinline="" poster="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/video-poster.jpg" preload="none" width="1920">
+<source src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/PoseSpecGS_for_webpage.mp4" type="video/mp4"/>
+<a href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/PoseSpecGS_for_webpage.mp4">Download video</a>
+</video>
     </section>
-    <section id="method">
-      <h2>Method Overview</h2>
-      <figure>
-        <a class="float-module" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/pipeline.webp"><img src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/pipeline.webp" width="2300" height="732" alt="Cross-Modal Alignment, Latent Spectral Scene Representation, and Spectrum-Response Rendering."></a>
+
+    <section id="method" class="shell">
+      <div class="heading"><div class="section-title"><span class="n">03</span><h2>Method</h2></div><a class="textlink" href="https://arxiv.org/pdf/2612.22300#page=3" target="_blank" rel="noopener noreferrer">Section 3 in the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+      <figure class="plate"><a class="zoom" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/pipeline-spectral.png" aria-label="Enlarge the method diagram"><img alt="Cross-Modal Alignment, Latent Spectral Scene Representation, and Spectrum-Response Rendering." decoding="async" height="802" loading="lazy" src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/pipeline-spectral.png" width="2520"/><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span></a></figure>
+      <div class="steps">
+        <div><h3>Cross-Modal Alignment</h3>
+          <p>We register cameras with known intrinsics to an RGB reconstruction, then use RGB-guided reprojection to refine auxiliary poses and scene geometry together.</p></div>
+        <div><h3>Latent Spectral Scene Representation</h3>
+          <p>Anchor-based Gaussians share geometry and spectral features across reflected-light modalities. The thermal branch shares the base geometry but learns its own features.</p></div>
+        <div><h3>Spectrum-Response Rendering</h3>
+          <p>We alpha-composite spectral features along each ray. A learned response operator then maps the resulting feature to the intensity of each sensor channel.</p></div>
+      </div>
+      <figure class="formation">
+        <a class="zoom" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/image-formation.png" aria-label="Enlarge the sensor response model"><img alt="Two sensor response functions integrate the same spectral radiance to produce different channel measurements." decoding="async" height="686" loading="lazy" src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/image-formation.png" width="1600"/><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span></a>
+        <figcaption>
+          <h3>Image formation model</h3>
+          <p>Each sensor integrates the same spectral radiance with a different response function. We model this by learning a separate response operator for each channel.</p>
+        </figcaption>
       </figure>
-      <div class="method-details">
-        <figure class="image-formation">
-          <a class="float-module" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/image-formation.png">
-            <img src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/image-formation.png" width="1600" height="686" alt="Two sensor response functions integrate the same spectral radiance to produce different channel measurements.">
-          </a>
-          <figcaption><strong>Image-formation model.</strong> The physical image-formation model motivates our Spectrum-Response Rendering design.</figcaption>
-        </figure>
-        <p class="text-block">Given multimodal observations with calibrated intrinsics, PoseSpecGS first reconstructs an RGB structure-from-motion (SfM) backbone to establish a global coordinate frame and initialize the scene geometry. <strong>Cross-Modal Alignment</strong> registers auxiliary cameras to this backbone through cross-modal feature matching, robust PnP, and bundle adjustment, without requiring known rig extrinsics or synchronized frame correspondences. We then construct a shared <strong>Latent Spectral Scene Representation</strong>, where anchor-based 3D Gaussians encode scene geometry and learned spectral features shared across modalities. Inspired by the image-formation model, <strong>Spectrum-Response Rendering</strong> alpha-composites Gaussian spectral features into a feature image for a given viewpoint and applies compact, learned modality-channel response operators to synthesize modality-specific observations. During training, we jointly optimize the scene parameters, response operators, and auxiliary-camera poses through multimodal image reconstruction and RGB-guided reprojection consistency, enabling multimodal novel-view synthesis from a unified scene representation.</p>
+    </section>
+    <section id="results" class="band">
+      <div class="shell">
+        <div class="heading"><div class="section-title"><span class="n">04</span><h2>Results</h2></div>
+          <div role="group" aria-label="Dataset" class="switch"><button type="button" aria-pressed="true" aria-controls="mms">MMS-DATA</button>
+<button type="button" aria-pressed="false" aria-controls="rgbt">RGBT-Scenes</button>
+<button type="button" aria-pressed="false" aria-controls="ms">MS-Splatting</button>
+<button type="button" aria-pressed="false" aria-controls="dynamic">RHD</button></div>
+        </div>
+        <div class="dataset" id="mms">
+          <div class="analysis">
+            <div class="insight">
+              <h3>Multimodal novel views</h3>
+              <p>PoseSpecGS achieves the <strong>highest mean PSNR in all five modality groups</strong>. It refines auxiliary poses while baselines use dataset-provided poses.</p>
+              <a class="textlink" href="https://arxiv.org/pdf/2612.22300#page=8" target="_blank" rel="noopener noreferrer">Table 4 in the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+            </div>
+            <div class="numbers"><p class="cap">32 scenes · Mean PSNR (dB) ↑</p>
+              <div class="metrics" role="region" tabindex="0" aria-label="Mean PSNR (dB) ↑"><table aria-label="Mean PSNR (dB) ↑">
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">RGB</th><th scope="col">Mono</th><th scope="col">NIR</th><th scope="col">Polar</th><th scope="col">MS</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Scaffold-GS (per modality)</th><td>28.64</td><td>26.88</td><td>28.06</td><td>25.60</td><td>27.32</td></tr>
+                <tr><th scope="row">MS-Splatting</th><td>22.81</td><td>18.24</td><td>18.75</td><td>19.08</td><td>18.94</td></tr>
+                <tr><th scope="row">X-NeRF</th><td>25.73</td><td>N/A</td><td>26.97</td><td>N/A</td><td>23.63</td></tr>
+                <tr><th scope="row">MMS</th><td>32.34</td><td>32.43</td><td>33.81</td><td>29.79</td><td>30.05</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS</th><td><strong>34.54</strong></td><td><strong>32.61</strong></td><td><strong>34.01</strong></td><td><strong>32.12</strong></td><td><strong>32.51</strong></td></tr>
+              </tbody>
+            </table></div>
+            </div>
+          </div>
+          <div class="showcase" role="group" aria-label="MMS-DATA visual results">
+            <div class="media-bar">
+              <div class="media-options" role="group" aria-label="Choose MMS-DATA media">
+                <button type="button" aria-controls="mms-motion" aria-pressed="true">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="13" rx="2.4"/><path d="M8 7v6l5-3Z" fill="currentColor" stroke="none"/></svg>Video
+                </button>
+                <button type="button" aria-controls="mms-still" aria-pressed="false">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2.4"/><path d="m3 14 4-4 3.5 3 3.5-4 4 4"/><circle cx="8" cy="7.5" r="1"/></svg>Method comparison
+                </button>
+              </div>
+              <div class="media-arrows">
+                <button type="button" aria-label="Previous MMS-DATA result" data-step="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6"/></svg></button>
+                <span aria-live="polite" aria-atomic="true">1 / 2</span>
+                <button type="button" aria-label="Next MMS-DATA result" data-step="1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <figure id="mms-motion" class="result-fig">
+              <video id="mms-clip" class="movie" aria-label="MMS-DATA. Novel views of nine scenes in RGB, Mono, NIR, Polar and MS. The non-RGB channels are shown in grayscale or false color." controls muted loop playsinline preload="none" width="1600" height="784" poster="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/mms-poster.jpg">
+                <source src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/mms-views.mp4" type="video/mp4">
+                <a href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/mms-views.mp4">Open the MMS-DATA video</a>
+              </video>
+              <figcaption>Novel views of nine scenes in RGB, Mono, NIR, Polar and MS. The non-RGB channels are shown in grayscale or false color.</figcaption>
+            </figure>
+            <figure id="mms-still" class="result-fig" hidden>
+              <a class="zoom" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/MMS-DATA.webp" aria-label="Enlarge MMS-DATA method comparison">
+                <img loading="lazy" decoding="async" width="2300" height="1411" src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/MMS-DATA.webp" alt="MMS-DATA renderings in RGB, Mono, NIR, Polar and MS. Ground truth is in the first row and PoseSpecGS is in the last.">
+                <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+              </a>
+              <figcaption>Ground truth, MMS, MS-Splatting and PoseSpecGS, from top to bottom.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="dataset" id="rgbt" hidden>
+          <div class="analysis">
+            <div class="insight">
+              <h3>RGB and thermal views</h3>
+              <p>Mean PSNR improves by <strong>1.95 dB</strong> over PhysIR-Splat for thermal images and <strong>0.41 dB</strong> over MMOne for RGB.</p>
+              <a class="textlink" href="https://arxiv.org/pdf/2612.22300#page=6" target="_blank" rel="noopener noreferrer">Tables 1–2 in the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+            </div>
+            <div class="numbers"><p class="cap">10 scenes · RGB and thermal averages · PSNR in dB</p>
+              <div class="metrics" role="region" tabindex="0" aria-label="RGB and thermal averages · PSNR in dB"><table aria-label="RGB and thermal averages · PSNR in dB">
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">RGB<br/>PSNR ↑</th><th scope="col">RGB<br/>SSIM ↑</th><th scope="col">RGB<br/>LPIPS ↓</th><th scope="col">Thermal<br/>PSNR ↑</th><th scope="col">Thermal<br/>SSIM ↑</th><th scope="col">Thermal<br/>LPIPS ↓</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">3DGS</th><td>23.46</td><td>0.827</td><td>0.214</td><td>24.13</td><td>0.860</td><td>0.207</td></tr>
+                <tr><th scope="row">ThermalGaussian</th><td>24.38</td><td>0.846</td><td>0.204</td><td>25.51</td><td>0.879</td><td>0.172</td></tr>
+                <tr><th scope="row">MMOne</th><td>24.89</td><td>0.854</td><td>0.209</td><td>25.89</td><td>0.890</td><td>0.176</td></tr>
+                <tr><th scope="row">PhysIR-Splat</th><td>24.18</td><td>0.838</td><td>0.198</td><td>26.30</td><td>0.892</td><td>0.095</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS</th><td><strong>25.30</strong></td><td><strong>0.862</strong></td><td><strong>0.160</strong></td><td><strong>28.25</strong></td><td><strong>0.923</strong></td><td><strong>0.074</strong></td></tr>
+              </tbody>
+            </table></div>
+            </div>
+          </div>
+          <div class="showcase" role="group" aria-label="RGBT-Scenes visual results">
+            <figure id="rgbt-still" class="result-fig">
+              <a class="zoom" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/RGBT-Scene.webp" aria-label="Enlarge RGBT-Scenes method comparison">
+                <img loading="lazy" decoding="async" width="2300" height="1414" src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/RGBT-Scene.webp" alt="RGB and thermal ground truth followed by 3DGS, ThermalGS, MMOne, PhysIR-Splat and PoseSpecGS.">
+                <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+              </a>
+              <figcaption>Thermal renderings from five methods alongside the RGB and thermal references. PoseSpecGS is on the right.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="dataset" id="ms" hidden>
+          <div class="analysis">
+            <div class="insight">
+              <h3>Multispectral rendering</h3>
+              <p>PoseSpecGS reaches <strong>26.52 dB in 30K iterations</strong>. MS-Splatting reaches 25.65 dB in 120K iterations.</p>
+              <a class="textlink" href="https://arxiv.org/pdf/2612.22300#page=9" target="_blank" rel="noopener noreferrer">Table 5 in the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+            </div>
+            <div class="numbers"><p class="cap">7 scenes · All-channel PSNR (dB) and SSIM · Spectral metrics</p>
+              <div class="metrics" role="region" tabindex="0" aria-label="All-channel PSNR (dB) and SSIM · Spectral metrics"><table aria-label="All-channel PSNR (dB) and SSIM · Spectral metrics">
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">SAM ↓</th><th scope="col">SCM ↑</th><th scope="col">SID ↓</th><th scope="col">Iterations ↓</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">3DGS (per modality)</th><td>23.62</td><td>0.721</td><td>0.146</td><td>0.812</td><td>0.044</td><td>30K × 5</td></tr>
+                <tr><th scope="row">ThermalGaussian (MS)</th><td>24.18</td><td>0.718</td><td>0.127</td><td>0.843</td><td>0.035</td><td>120K</td></tr>
+                <tr><th scope="row">TIMS</th><td>24.99</td><td>0.755</td><td>0.116</td><td>0.860</td><td>0.031</td><td>120K</td></tr>
+                <tr><th scope="row">FeatSplat (MS)</th><td>25.20</td><td>0.766</td><td>0.114</td><td>0.879</td><td>0.026</td><td>120K</td></tr>
+                <tr><th scope="row">MS-Splatting</th><td>25.65</td><td>0.763</td><td>0.109</td><td>0.888</td><td>0.024</td><td>120K</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS</th><td><strong>26.52</strong></td><td><strong>0.798</strong></td><td><strong>0.094</strong></td><td><strong>0.902</strong></td><td><strong>0.017</strong></td><td><strong>30K</strong></td></tr>
+              </tbody>
+            </table></div>
+            </div>
+          </div>
+          <div class="showcase" role="group" aria-label="MS-Splatting visual results">
+            <div class="media-bar">
+              <div class="media-options" role="group" aria-label="Choose MS-Splatting media">
+                <button type="button" aria-controls="ms-motion" aria-pressed="true">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="13" rx="2.4"/><path d="M8 7v6l5-3Z" fill="currentColor" stroke="none"/></svg>Video
+                </button>
+                <button type="button" aria-controls="ms-still" aria-pressed="false">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2.4"/><path d="m3 14 4-4 3.5 3 3.5-4 4 4"/><circle cx="8" cy="7.5" r="1"/></svg>Error maps
+                </button>
+              </div>
+              <div class="media-arrows">
+                <button type="button" aria-label="Previous MS-Splatting result" data-step="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6"/></svg></button>
+                <span aria-live="polite" aria-atomic="true">1 / 2</span>
+                <button type="button" aria-label="Next MS-Splatting result" data-step="1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <figure id="ms-motion" class="result-fig">
+              <video id="ms-clip" class="movie" aria-label="MS-Splatting. Novel views of Bud Swelling, Garden and Solar in RGB, green, red, red-edge and near-infrared bands." controls muted loop playsinline preload="none" width="1600" height="784" poster="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/ms-poster.jpg">
+                <source src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/ms-views.mp4" type="video/mp4">
+                <a href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/ms-views.mp4">Open the MS-Splatting video</a>
+              </video>
+              <figcaption>Novel views of Bud Swelling, Garden and Solar in RGB, green, red, red-edge and near-infrared bands.</figcaption>
+            </figure>
+            <figure id="ms-still" class="result-fig" hidden>
+              <a class="zoom" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/ms.png" aria-label="Enlarge MS-Splatting error maps">
+                <img loading="lazy" decoding="async" width="1200" height="1503" src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/ms.png" alt="Ground truth, PoseSpecGS and error maps for Garden, Golf and Solar across five spectral bands.">
+                <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+              </a>
+              <figcaption>For each scene, the rows show ground truth, the PoseSpecGS rendering and the error map.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="dataset" id="dynamic" hidden>
+          <div class="analysis">
+            <div class="insight">
+              <h3>Time-varying thermal views</h3>
+              <p>With fixed geometry and dataset camera poses, PoseSpecGS improves mean thermal PSNR by <strong>2.33 dB</strong> over ETGS.</p>
+              <a class="textlink" href="https://arxiv.org/pdf/2612.22300#page=9" target="_blank" rel="noopener noreferrer">Table 7 in the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+            </div>
+            <div class="numbers"><p class="cap">10 scenes · Mean thermal scores · PSNR in dB</p>
+              <div class="metrics" role="region" tabindex="0" aria-label="Mean thermal scores · PSNR in dB"><table aria-label="Mean thermal scores · PSNR in dB">
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">3DGS</th><td>32.16</td><td>0.978</td><td>0.078</td></tr>
+                <tr><th scope="row">Mip-Splatting</th><td>31.51</td><td>0.976</td><td>0.085</td></tr>
+                <tr><th scope="row">Thermal3D-GS</th><td>34.68</td><td>0.983</td><td>0.072</td></tr>
+                <tr><th scope="row">4DGS</th><td>33.94</td><td>0.972</td><td>0.076</td></tr>
+                <tr><th scope="row">NTR-Gaussian</th><td>34.96</td><td>0.981</td><td>0.089</td></tr>
+                <tr><th scope="row">ETGS</th><td>40.68</td><td>0.989</td><td>0.050</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS</th><td><strong>43.01</strong></td><td><strong>0.992</strong></td><td><strong>0.038</strong></td></tr>
+              </tbody>
+            </table></div>
+            </div>
+          </div>
+          <div class="showcase" role="group" aria-label="RHD visual results">
+            <div class="media-bar">
+              <div class="media-options" role="group" aria-label="Choose RHD media">
+                <button type="button" aria-controls="dynamic-motion" aria-pressed="true">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3.5" width="16" height="13" rx="2.4"/><path d="M8 7v6l5-3Z" fill="currentColor" stroke="none"/></svg>Video
+                </button>
+                <button type="button" aria-controls="dynamic-still" aria-pressed="false">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2.4"/><path d="m3 14 4-4 3.5 3 3.5-4 4 4"/><circle cx="8" cy="7.5" r="1"/></svg>Method comparison
+                </button>
+              </div>
+              <div class="media-arrows">
+                <button type="button" aria-label="Previous RHD result" data-step="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6"/></svg></button>
+                <span aria-live="polite" aria-atomic="true">1 / 2</span>
+                <button type="button" aria-label="Next RHD result" data-step="1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <figure id="dynamic-motion" class="result-fig">
+              <video id="rhd" class="movie" aria-label="RHD. RGB and thermal views of nine scenes. The three rightmost columns show thermal changes over time at fixed viewpoints." controls muted loop playsinline preload="none" width="1920" height="900" poster="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/rhd-poster.jpg">
+                <source src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/rhd-scenes.mp4" type="video/mp4">
+                <a href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/rhd-scenes.mp4">Open the RHD video</a>
+              </video>
+              <figcaption>RGB and thermal views of nine scenes. The three rightmost columns show thermal changes over time at fixed viewpoints.</figcaption>
+            </figure>
+            <figure id="dynamic-still" class="result-fig" hidden>
+              <a class="zoom" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/rhd-comparison.png" aria-label="Enlarge RHD method comparison">
+                <img loading="lazy" decoding="async" width="2304" height="1221" src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/rhd-comparison.png" alt="Thermal comparisons on RHD. Ground truth, 3DGS, Mip-Splatting, Thermal3D-GS, 4DGS, NTR-Gaussian, ETGS and PoseSpecGS.">
+                <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+              </a>
+              <figcaption>Thermal ground truth and seven methods. Insets highlight local details. PoseSpecGS is on the right.</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
-    <section id="results">
-      <h2>Multimodal Novel-View Synthesis</h2>
-      <div class="datasets" role="group" aria-label="Comparison dataset">
-        <button aria-pressed="true" aria-controls="mms">MMS-DATA</button>
-        <button aria-pressed="false" aria-controls="rgbt">RGBT-Scenes</button>
-        <button aria-pressed="false" aria-controls="ms">MS-Splatting</button>
+
+    <section id="transfer" class="shell">
+      <div class="heading">
+        <div class="section-title"><span class="n">05</span><h2>Transfer</h2></div>
+        <div role="group" aria-label="Transfer and adaptation" class="switch"><button type="button" aria-pressed="true" aria-controls="rgb-only">RGB-only transfer</button>
+<button type="button" aria-pressed="false" aria-controls="reuse">Cross-scene reuse</button>
+<button type="button" aria-pressed="false" aria-controls="adaptation">Few-shot NIR</button></div>
       </div>
-      <div class="gallery" id="mms">
-        <figure>
-          <a class="float-module" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/MMS-DATA.webp"><img src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/MMS-DATA.webp" width="2300" height="1411" alt="RGB, Mono, NIR, Polar, and MS images with ground truth in the first row and PoseSpecGS in the last row."></a>
-          <figcaption>Qualitative MMS-DATA comparison.</figcaption>
-        </figure>
-      </div>
-      <div class="gallery" id="rgbt" hidden>
-        <div class="pager" hidden>
-          <button aria-label="Previous figure">‹</button>
-          <output aria-live="polite"></output>
-          <button aria-label="Next figure">›</button>
-        </div>
-        <figure>
-          <a class="float-module" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/RGBT-Scene.webp"><img src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/RGBT-Scene.webp" width="2300" height="1414" alt="RGB and thermal ground truth alongside thermal renderings, with PoseSpecGS in the last column."></a>
-          <figcaption>Qualitative RGBT-Scenes comparison.</figcaption>
-        </figure>
-      </div>
-      <div class="gallery" id="ms" hidden>
-        <div class="pager" hidden>
-          <button aria-label="Previous figure">‹</button>
-          <output aria-live="polite"></output>
-          <button aria-label="Next figure">›</button>
-        </div>
-        <figure>
-          <a class="float-module" href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/ms.png"><img loading="lazy" src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/ms.png" width="2000" height="2505" alt="Qualitative MS-Splatting dataset results: ground truth, PoseSpecGS renderings, and error maps for RGB, G, R, RE, and NIR."></a>
-          <figcaption>Qualitative MS-Splatting dataset results: ground truth, PoseSpecGS renderings, and error maps for RGB, G, R, RE, and NIR.</figcaption>
-        </figure>
-      </div>
-    </section>
-    <section id="dynamic">
-      <h2>Extensibility to Time-Varying RGB–Thermal Scenes</h2>
-      <p class="text-block">We evaluate the time-conditioned extension on the RHD dataset for joint RGB and time-varying thermal reconstruction.</p>
-      <video id="rhd" class="video-slot float-module" muted loop controls playsinline preload="none"
-             width="1920" height="900" poster="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/images/rhd-poster.jpg"
-             aria-label="RHD scenes comparing RGB, static thermal and three dynamic thermal views">
-        <source src="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/rhd-scenes.mp4" type="video/mp4">
-        <a href="https://raw.githubusercontent.com/Leo11-strive/open_access_assets/main/PoseSpecGS/videos/rhd-scenes.mp4">Download RHD video</a>
-      </video>
-    </section>
-    <section id="transfer">
-      <h2>Spectral Feature Space Reuse and Adaptation</h2>
-      <div class="datasets" role="group" aria-label="Transfer and adaptation experiments">
-        <button aria-pressed="true" aria-controls="rgb-only">RGB-Only Transfer</button>
-        <button aria-pressed="false" aria-controls="reuse">Cross-Scene Reuse</button>
-        <button aria-pressed="false" aria-controls="adaptation">Few-Shot NIR Adaptation</button>
-      </div>
-      <div id="rgb-only">
-        <h3>Cross-Scene One-to-Multimodal Transfer under RGB-Only Supervision</h3>
-        <p class="text-block">To evaluate our method’s ability to encode transferable cross-modal information, we follow SPoILeR’s supervision, regularization, and evaluation protocol on MMS-DATA: pretraining on RGB, Mono, NIR, and nine-channel MS from 27 scenes, followed by synthesis of unobserved modalities in 5 held-out scenes under RGB-only supervision.</p>
-        <div class="metrics">
-          <table>
-            <caption>Average cross-scene NVS results on five held-out MMS-DATA scenes.</caption>
-            <thead><tr><th>Metric</th><th>Method</th><th>RGB</th><th>Mono</th><th>NIR</th><th>MS</th></tr></thead>
-            <tbody>
-              <tr><th rowspan="2">PSNR ↑</th><td>SPoILeR</td><td>30.07</td><td>25.78</td><td>26.55</td><td><strong>25.45</strong></td></tr>
-              <tr><td>Ours</td><td><strong>31.66</strong></td><td><strong>26.55</strong></td><td><strong>27.25</strong></td><td>25.17</td></tr>
-              <tr><th rowspan="2">SSIM ↑</th><td>SPoILeR</td><td>N/A</td><td>0.880</td><td>0.870</td><td>N/A</td></tr>
-              <tr><td>Ours</td><td>N/A</td><td><strong>0.889</strong></td><td><strong>0.905</strong></td><td>N/A</td></tr>
-            </tbody>
-          </table>
+      <div id="rgb-only" class="analysis">
+        <div class="insight"><h3>From RGB to other modalities</h3><p>After pretraining on 27 MMS-DATA scenes, we fit each new scene using only RGB images. PoseSpecGS improves PSNR over SPoILeR on RGB, Mono and NIR, and trails by 0.28 dB on MS.</p><a class="textlink" href="https://arxiv.org/pdf/2612.22300#page=10" target="_blank" rel="noopener noreferrer">Table 10 in the paper <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
+        <div class="numbers">
+          <p class="cap">5 held-out MMS-DATA scenes · PSNR in dB</p>
+          <div class="metrics" role="region" tabindex="0" aria-label="5 held-out MMS-DATA scenes"><table aria-label="5 held-out MMS-DATA scenes">
+
+              <thead>
+                <tr><th scope="col">Metric</th><th scope="col">Method</th><th scope="col">RGB</th><th scope="col">Mono</th><th scope="col">NIR</th><th scope="col">MS</th></tr>
+              </thead>
+              <tbody>
+                <tr><th rowspan="2">PSNR ↑</th><th scope="row">SPoILeR</th><td>30.07</td><td>25.78</td><td>26.55</td><td><strong>25.45</strong></td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS</th><td><strong>31.66</strong></td><td><strong>26.55</strong></td><td><strong>27.25</strong></td><td>25.17</td></tr>
+                <tr><th rowspan="2">SSIM ↑</th><th scope="row">SPoILeR</th><td>N/A</td><td>0.880</td><td>0.870</td><td>N/A</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS</th><td>N/A</td><td><strong>0.889</strong></td><td><strong>0.905</strong></td><td>N/A</td></tr>
+              </tbody>
+            </table></div>
         </div>
       </div>
-      <div id="reuse" hidden>
-        <h3>Cross-Scene Reuse of the Spectral Feature Space</h3>
-        <p class="text-block">Using the same sensor configuration, we fit a new scene to RGB, Mono, and MS observations while keeping the source-trained anchor decoder, modality-channel response operators, and response biases fixed. Target-scene NIR images provide no reconstruction supervision during cross-scene reuse. NIR renderings use the transferred response operator and bias. Per-modality 3DGS is trained directly on each target modality and serves as a target-supervised reference.</p>
-        <div class="metrics">
-          <table>
-            <caption>Forest Gang 1 → Forest Gang 2</caption>
-            <thead><tr><th>Metric</th><th>Method</th><th>RGB</th><th>Mono</th><th>NIR</th><th>MS</th></tr></thead>
-            <tbody>
-              <tr><th scope="rowgroup" rowspan="2">PSNR ↑</th><td>3DGS, per modality</td><td>30.43</td><td>26.84</td><td>28.08</td><td>28.18</td></tr>
-              <tr><td>Ours, transfer</td><td><strong>33.30</strong></td><td><strong>30.85</strong></td><td><strong>31.11</strong></td><td><strong>31.31</strong></td></tr>
-            </tbody>
-            <tbody>
-              <tr><th scope="rowgroup" rowspan="2">SSIM ↑</th><td>3DGS, per modality</td><td>0.935</td><td>0.943</td><td>0.932</td><td>0.910</td></tr>
-              <tr><td>Ours, transfer</td><td><strong>0.968</strong></td><td><strong>0.966</strong></td><td><strong>0.958</strong></td><td><strong>0.960</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="metrics">
-          <table>
-            <caption>Bouquet → Orchid</caption>
-            <thead><tr><th>Metric</th><th>Method</th><th>RGB</th><th>Mono</th><th>NIR</th><th>MS</th></tr></thead>
-            <tbody>
-              <tr><th scope="rowgroup" rowspan="2">PSNR ↑</th><td>3DGS, per modality</td><td>33.64</td><td>31.64</td><td>33.01</td><td>31.40</td></tr>
-              <tr><td>Ours, transfer</td><td><strong>36.92</strong></td><td><strong>35.25</strong></td><td><strong>34.97</strong></td><td><strong>34.10</strong></td></tr>
-            </tbody>
-            <tbody>
-              <tr><th scope="rowgroup" rowspan="2">SSIM ↑</th><td>3DGS, per modality</td><td>0.963</td><td>0.963</td><td>0.973</td><td>0.944</td></tr>
-              <tr><td>Ours, transfer</td><td><strong>0.984</strong></td><td><strong>0.981</strong></td><td><strong>0.980</strong></td><td><strong>0.976</strong></td></tr>
-            </tbody>
-          </table>
+      <div id="reuse" class="analysis" hidden>
+        <div class="insight"><h3>Reusing a sensor response</h3><p>With the same sensors, we freeze the source decoder and response mappings and fit the new scene to RGB, Mono and MS images. Only the 3DGS reference trains on target NIR images.</p></div>
+        <div class="numbers">
+          <p class="cap">Forest Gang 1 → Forest Gang 2 · PSNR in dB</p>
+          <div class="metrics" role="region" tabindex="0" aria-label="Forest Gang 1 → Forest Gang 2"><table aria-label="Forest Gang 1 → Forest Gang 2">
+
+              <thead>
+                <tr><th scope="col">Metric</th><th scope="col">Method</th><th scope="col">RGB</th><th scope="col">Mono</th><th scope="col">NIR</th><th scope="col">MS</th></tr>
+              </thead>
+              <tbody>
+                <tr><th rowspan="2" scope="rowgroup">PSNR ↑</th><th scope="row">3DGS, per modality</th><td>30.43</td><td>26.84</td><td>28.08</td><td>28.18</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS</th><td><strong>33.30</strong></td><td><strong>30.85</strong></td><td><strong>31.11</strong></td><td><strong>31.31</strong></td></tr>
+              </tbody>
+              <tbody>
+                <tr><th rowspan="2" scope="rowgroup">SSIM ↑</th><th scope="row">3DGS, per modality</th><td>0.935</td><td>0.943</td><td>0.932</td><td>0.910</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS</th><td><strong>0.968</strong></td><td><strong>0.966</strong></td><td><strong>0.958</strong></td><td><strong>0.960</strong></td></tr>
+              </tbody>
+            </table></div>
+          <p class="cap">Bouquet → Orchid · PSNR in dB</p>
+          <div class="metrics" role="region" tabindex="0" aria-label="Bouquet → Orchid"><table aria-label="Bouquet → Orchid">
+
+              <thead>
+                <tr><th scope="col">Metric</th><th scope="col">Method</th><th scope="col">RGB</th><th scope="col">Mono</th><th scope="col">NIR</th><th scope="col">MS</th></tr>
+              </thead>
+              <tbody>
+                <tr><th rowspan="2" scope="rowgroup">PSNR ↑</th><th scope="row">3DGS, per modality</th><td>33.64</td><td>31.64</td><td>33.01</td><td>31.40</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS</th><td><strong>36.92</strong></td><td><strong>35.25</strong></td><td><strong>34.97</strong></td><td><strong>34.10</strong></td></tr>
+              </tbody>
+              <tbody>
+                <tr><th rowspan="2" scope="rowgroup">SSIM ↑</th><th scope="row">3DGS, per modality</th><td>0.963</td><td>0.963</td><td>0.973</td><td>0.944</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS</th><td><strong>0.984</strong></td><td><strong>0.981</strong></td><td><strong>0.980</strong></td><td><strong>0.976</strong></td></tr>
+              </tbody>
+            </table></div>
         </div>
       </div>
-      <div id="adaptation" hidden>
-        <h3>Efficient Channel Adaptation</h3>
-        <p class="text-block">We learn a Latent Spectral Scene Representation from RGB, Mono, and MS, then freeze it and the existing modality-channel response operators. We use 12.5% of NIR training views to fit a new NIR response operator and bias in 1,000 iterations (approximately 4 minutes).</p>
-        <div class="metrics">
-          <table>
-            <caption>Few-shot NIR adaptation on representative MMS-DATA scenes.</caption>
-            <thead><tr><th>Metric</th><th>Method</th><th>Bouquet</th><th>Forest Gang 2</th><th>Fruits</th><th>Average</th></tr></thead>
-            <tbody>
-              <tr><th scope="rowgroup" rowspan="3">PSNR ↑</th><td>3DGS, NIR only</td><td>32.48</td><td>28.08</td><td>28.69</td><td>29.75</td></tr>
-              <tr><td>Ours, 12.5% NIR training views</td><td><strong>32.58</strong></td><td><strong>32.06</strong></td><td><strong>32.57</strong></td><td><strong>32.40</strong></td></tr>
-              <tr><td>Ours, all modalities</td><td>36.27</td><td>35.20</td><td>34.30</td><td>35.26</td></tr>
-            </tbody>
-            <tbody>
-              <tr><th scope="rowgroup" rowspan="3">SSIM ↑</th><td>3DGS, NIR only</td><td>0.965</td><td>0.932</td><td>0.948</td><td>0.949</td></tr>
-              <tr><td>Ours, 12.5% NIR training views</td><td><strong>0.970</strong></td><td><strong>0.972</strong></td><td><strong>0.961</strong></td><td><strong>0.968</strong></td></tr>
-              <tr><td>Ours, all modalities</td><td>0.981</td><td>0.981</td><td>0.966</td><td>0.976</td></tr>
-            </tbody>
-          </table>
+      <div id="adaptation" class="analysis" hidden>
+        <div class="insight"><h3>Adapting to a new channel</h3><p>We freeze the scene and fit only the NIR response operator and bias. With 12.5% of the NIR training views, adaptation takes 1,000 iterations, or about four minutes.</p></div>
+        <div class="numbers">
+          <p class="cap">Few-shot NIR adaptation on MMS-DATA · PSNR in dB</p>
+          <div class="metrics" role="region" tabindex="0" aria-label="Few-shot NIR adaptation on MMS-DATA"><table aria-label="Few-shot NIR adaptation on MMS-DATA">
+
+              <thead>
+                <tr><th scope="col">Metric</th><th scope="col">Method</th><th scope="col">Bouquet</th><th scope="col">Forest Gang 2</th><th scope="col">Fruits</th><th scope="col">Average</th></tr>
+              </thead>
+              <tbody>
+                <tr><th rowspan="3" scope="rowgroup">PSNR ↑</th><th scope="row">3DGS (NIR only)</th><td>32.48</td><td>28.08</td><td>28.69</td><td>29.75</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS (12.5% NIR)</th><td><strong>32.58</strong></td><td><strong>32.06</strong></td><td><strong>32.57</strong></td><td><strong>32.40</strong></td></tr>
+                <tr class=""><th scope="row">PoseSpecGS (all)</th><td>36.27</td><td>35.20</td><td>34.30</td><td>35.26</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th rowspan="3" scope="rowgroup">SSIM ↑</th><th scope="row">3DGS (NIR only)</th><td>0.965</td><td>0.932</td><td>0.948</td><td>0.949</td></tr>
+                <tr class="ours"><th scope="row">PoseSpecGS (12.5% NIR)</th><td><strong>0.970</strong></td><td><strong>0.972</strong></td><td><strong>0.961</strong></td><td><strong>0.968</strong></td></tr>
+                <tr class=""><th scope="row">PoseSpecGS (all)</th><td>0.981</td><td>0.981</td><td>0.966</td><td>0.976</td></tr>
+              </tbody>
+            </table></div>
+          <p class="note">Bold marks the better result between few-shot adaptation and NIR-only 3DGS. PoseSpecGS (all) uses full supervision.</p>
         </div>
-        <p class="note">The all-modal model is a fully supervised reference. Bold marks better results against NIR-only 3DGS.</p>
       </div>
     </section>
   </main>
-  <footer class="has-text-centered">Website adapted from <a href="https://zju3dv.github.io/PhysSkin_plus/">PhysSkin++</a> and <a href="https://zju3dv.github.io/PhysSkin/">PhysSkin</a>.</footer>
-  <script src="static/js/page.js"></script>
+  <footer>
+    <div class="shell foot-row">
+      <a class="brand" href="#home"><img src="static/icons/mark.svg" width="32" height="28" alt="">PoseSpecGS</a>
+      <p>State Key Laboratory of CAD&amp;CG, Zhejiang University</p>
+      <a class="textlink" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+    <p class="credit">Website adapted from <a href="https://zju3dv.github.io/PhysSkin_plus/">PhysSkin++</a> and <a href="https://zju3dv.github.io/PhysSkin/">PhysSkin</a>.</p>
+  </footer>
+  <dialog id="viewer" aria-label="Enlarged figure">
+    <div class="tools">
+      <a target="_blank" rel="noopener noreferrer">Original image <svg aria-hidden="true" class="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+      <button type="button" class="magnify" aria-pressed="false">Zoom in</button>
+      <button type="button" class="close" aria-label="Close figure">×</button>
+    </div>
+    <div class="image-window" tabindex="0" role="region" aria-label="Figure detail"><img alt=""></div>
+  </dialog>
 </body>
 </html>

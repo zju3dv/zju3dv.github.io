@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">An orange slice splitting along its fibers</title>
+  <defs>
+    <linearGradient id="rind" x2=".4" y2="1">
+      <stop stop-color="#ffc74a"/><stop offset="1" stop-color="#e45618"/>
+    </linearGradient>
+    <radialGradient id="pulp" cx=".45" cy=".35" r=".7">
+      <stop stop-color="#ffd765"/><stop offset="1" stop-color="#fa791a"/>
+    </radialGradient>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#rind)" d="M30 34 5 42A27 27 0 1 0 33 7Z"/>
+    <path fill="url(#pulp)" stroke="#fff0b9" stroke-width="3" d="m30 34-21 7A22.8 22.8 0 1 0 37 12Z"/>
+    <path fill="none" stroke="#fff0b9" stroke-width="2.4" d="M31 34 50 22M30 34l22 5M31 34l12 18M30 34l-5 21M31 34 14 48"/>
+    <path fill="url(#rind)" d="M23 27 1 33A26 26 0 0 1 28 3Z"/>
+    <path fill="url(#pulp)" stroke="#fff0b9" stroke-width="2.8" d="M22 26 6 28Q8 10 24 8Z"/>
+    <path fill="none" stroke="#fff0b9" stroke-width="2" d="M12 15 22 26"/>
+    <path fill="#fff5cd" d="m29 30 7 2-1 6-7 1Z"/>
+    <path stroke="#fff" stroke-width="2.2" opacity=".72" d="m43 32 4-1m-9 13 2 3m-23-28 1-4"/>
+  </g>
+</svg>

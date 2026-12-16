@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysStudio — Physics-based animation · ZJU3DV</title>
+<meta name="description" content="Explore PhysStudio’s growing collection of physics-based simulations spanning materials, fluids, heat, weather, motion, fields, and nature.">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="icon" href="site/tide-wheel.png">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="x-logo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 2h6.9l5.61 7.51L20 2h2.36l-7.78 9 8.25 11h-6.9l-6.01-8.03L3 22H.63l8.22-9.52zM4.52 3.75l12.31 16.5h2.48L7.01 3.75z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8Q6 2.7 8 3.8L20 11Q21.6 12 20 13L8 20.2Q6 21.3 6 19.2Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.4" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+
+ </defs>
+</svg>
+<div class="layout">
+<header class="row">
+ <a class="brand" href="https://github.com/zju3dv" aria-label="ZJU3DV on GitHub">
+  <span class="tide-wheel" aria-hidden="true"><img src="site/tide-wheel.png" width="64" height="64" alt=""></span>ZJU3DV
+ </a>
+ <nav class="line" aria-label="Main">
+  <a href="#physskin" id="papers">Papers</a><a href="#demos">Demos</a><a href="#contributors" class="team">Contributors</a>
+  <a href="https://github.com/zju3dv/PhysStudio/blob/main/INSTALL.md" class="link setup">Get started <svg class="ext"><use href="#external"/></svg></a>
+  <a class="link github" href="https://github.com/zju3dv/PhysStudio" aria-label="PhysStudio on GitHub">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56l-.01-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.03 1.78 2.72 1.27 3.39.97.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07.74.82 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16l-.01 3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span>
+  </a>
+ </nav>
+</header>
+<main>
+ <section class="hero" aria-labelledby="title">
+  <div class="intro">
+   <h1 id="title"><img src="media/physstudio-wordmark-v3.svg" alt="PhysStudio" width="1440" height="320"></h1>
+   <p>An open-source world simulator for recreating and exploring <span style="white-space:nowrap">physics-based</span> animation.</p>
+   <div class="line actions">
+    <a href="#demos" class="action">Explore demos <svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></a>
+    <a class="link launch" href="https://x.com/huahuo359/status/2132716907946221631" target="_blank" rel="noopener" aria-label="PhysStudio on X"><svg><use href="#x-logo"/></svg>PhysStudio on X <svg class="ext"><use href="#external"/></svg></a>
+   </div>
+  </div>
+  <div class="showcase" aria-label="Selected simulations">
+   <div id="mosaic">
+    <video id="overview" width="1280" height="720" poster="media/overview.jpg" muted loop playsinline preload="metadata" aria-label="PhysStudio overview"></video>
+    <div id="hotspots"></div>
+   </div>
+   <div class="row transport">
+    <div class="line"><button id="toggle" class="icon" aria-label="Pause showcase"><svg><use href="#pause"/></svg></button>
+     <div id="tracks" class="line" aria-label="Select a showcase"></div>
+    </div>
+    <div class="line"><a href="https://raw.githubusercontent.com/zju3dv/PhysStudio/main/media/overview.mp4" id="openOverview" class="link" target="_blank" rel="noopener">Overview <svg class="ext"><use href="#external"/></svg></a><span id="position"></span>
+     <button class="icon" id="back" aria-label="Previous showcase"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+     <button class="icon" id="forward" aria-label="Next showcase"><svg><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="demos" aria-labelledby="galleryTitle">
+  <div class="bar">
+   <h2 id="galleryTitle">Demos<sup id="total" aria-live="polite">87</sup></h2>
+   <div class="tabs" aria-label="Filter by topic" role="group"></div>
+   <div class="tools">
+    <button id="find" class="icon" aria-label="Search demos" title="Search demos" aria-expanded="false" aria-controls="searchBox"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+    <button id="motion" class="icon" aria-label="Pause previews"><svg><use href="#pause"/></svg></button>
+   </div>
+  </div>
+  <div id="searchBox" hidden><input type="search" id="query" placeholder="Search projects and scenes" aria-label="Search projects and scenes"><button class="icon" aria-label="Close search"><svg><use href="#cross"/></svg></button></div>
+  <div id="gallery"></div>
+  <p id="noResults" hidden>No demos found. <button>Show all demos</button></p>
+  <noscript><a href="https://github.com/zju3dv/PhysStudio#readme">Browse the gallery on GitHub</a></noscript>
+ </section>
+ <section id="contributors" class="people">
+  <h2>Contributors</h2>
+  <div>
+   <p class="names"><a href="https://github.com/huahuo359">Yuanhang Lei</a>, <a href="https://yzszy.github.io/">Zesong Yang</a>, <a href="https://github.com/LaBaFan">Baofei Liu</a>, <a href="https://github.com/wzxtsl">Zixuan Wang</a>, <a href="https://github.com/fightingff">Minghao Feng</a>, <a href="https://tao-cheng.cc">Tao Cheng</a>, <a href="https://github.com/Leo11-strive">Xingxuan Li</a> and <span>Weiran Shi</span></p>
+   <p>We thank our advisors <a href="https://person.zju.edu.cn/en/0093140">Hujun Bao</a>, <a href="https://zhpcui.github.io/">Zhaopeng Cui</a>, <a href="https://siyuanhuang.com/">Siyuan Huang</a>, <a href="https://peterchencyc.com/">Peter Yichen Chen</a> and <a href="https://csse.szu.edu.cn/staff/ruizhenhu/">Ruizhen Hu</a> for their guidance.</p>
+   <p>PhysStudio revisits published work in physics-based animation through vibe coding. Each demo links to its source code and research reference.</p>
+  </div>
+ </section>
+</main>
+<footer class="row">
+ <div class="line"><a href="https://github.com/zju3dv/PhysStudio">PhysStudio on GitHub</a><a href="https://github.com/zju3dv/PhysStudio/blob/main/INSTALL.md">Installation</a><a href="https://github.com/zju3dv/PhysStudio/blob/main/ASSETS.md">Assets</a><a href="https://github.com/zju3dv/PhysStudio/blob/main/THIRD_PARTY.md">Credits</a></div>
+ <a class="link" href="#top">Back to top <svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a>
+</footer>
+</div>
+<dialog aria-labelledby="videoTitle">
+ <div class="row"><div id="videoTitle"></div><div class="controls">
+  <button class="icon" id="prev" aria-label="Previous scene"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+  <button class="icon" id="next" aria-label="Next scene"><svg><use href="#arrow"/></svg></button>
+  <button class="icon" id="close" aria-label="Close video" autofocus><svg><use href="#cross"/></svg></button>
+ </div></div>
+ <div class="player-frame"><video id="player" controls playsinline preload="none"></video></div>
+ <p id="error" hidden>Video unavailable. Check your connection or use the MP4 link below.</p>
+ <div class="row" id="details">
+  <a id="source" class="link" target="_blank" rel="noopener">Code &amp; guide <svg class="ext"><use href="#external"/></svg></a>
+  <a id="post" class="link" target="_blank" rel="noopener" hidden>Watch on X <svg class="ext"><use href="#external"/></svg></a>
+  <a id="file" class="link" target="_blank" rel="noopener">MP4 <svg class="ext"><use href="#external"/></svg></a>
+ </div>
+</dialog>
+<script src="site/projects.js"></script>
+<script src="site/gallery.js"></script>
+</body>
+</html>

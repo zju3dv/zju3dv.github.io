@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="foam" x1="8" y1="8" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9ff4ff"/><stop offset=".48" stop-color="#55bbeb"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#foam)" stroke-width="3.6" stroke-linejoin="round">
+    <path d="M7 36Q2 22 14 16Q19 4 32 11L37 24 26 33Z" fill="#9ff4ff" fill-opacity=".2"/>
+    <path d="M32 11Q50 2 55 18L49 30 37 24" fill="#a78bfa" fill-opacity=".2"/>
+    <path d="M7 36Q5 52 20 55L33 47 26 33" fill="#55bbeb" fill-opacity=".18"/>
+    <path d="M37 24 26 33 33 47 47 45 49 30Z" fill="#55bbeb" fill-opacity=".35"/>
+    <path d="M20 55Q36 64 47 53L47 45M47 53Q63 49 56 34L49 30"/>
+  </g>
+  <path d="M13 26q1-4 5-5m21-7q4-2 7 0M33 34l4-4" stroke="#dcf9ff" stroke-width="3" stroke-linecap="round"/>
+</svg>

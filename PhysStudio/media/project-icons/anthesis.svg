@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bloom" x1="32" y1="5" x2="32" y2="39" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffb5a2"/><stop offset="1" stop-color="#d93672"/>
+    </linearGradient>
+  </defs>
+  <path d="M33 60Q34 45 30 33" stroke="#369868" stroke-width="4" stroke-linecap="round"/>
+  <path d="M34 55C36 42 48 40 60 40 56 52 46 58 34 55Z" fill="#53c89d"/>
+  <path d="M32 58C20 60 10 55 6 44 19 43 29 48 32 58Z" fill="#3aa879"/>
+  <path d="M32 40C18 30 21 13 32 3 43 13 46 30 32 40Z" fill="url(#bloom)"/>
+  <path d="M32 40Q11 38 10 11 29 13 32 40ZM32 40Q53 38 54 11 35 13 32 40Z" fill="#f76a84"/>
+  <path d="M32 41C15 43 6 36 3 24 17 22 27 26 32 38 37 26 47 22 61 24 58 36 49 43 32 41Z" fill="#e34371"/>
+  <path d="M32 41C21 37 21 24 32 14 43 24 43 37 32 41Z" fill="#ffac8f"/>
+  <path d="M32 38Q28 31 32 24Q36 31 32 38Z" fill="#ffeaa5"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Two plumes curling around a golden sphere</title>
+  <defs>
+    <linearGradient id="plume" x1="0" y1="1" x2=".6" y2="0">
+      <stop stop-color="#462989"/><stop offset=".53" stop-color="#9153d7"/><stop offset="1" stop-color="#d3a7ff"/>
+    </linearGradient>
+    <radialGradient id="orb" cx=".31" cy=".22" r=".81">
+      <stop stop-color="#ffefb4"/><stop offset=".54" stop-color="#f6bc54"/><stop offset="1" stop-color="#ab5c23"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="35" r="11" fill="url(#orb)"/>
+  <path fill="url(#plume)" d="M23 62c5-13-11-15-16-27C.5 19 15 9 24 17c6 6 .5 13-4 12 4-5-1-10-5-6-7 8 2 17 10 22 5 3 10 9 8 17z"/>
+  <path fill="url(#plume)" d="M35 62c3-11-6-13 6-20 18-11 6-20-6-24-9-3-10-13 1-17-7 9 0 10 8 13 17 5 20 25 5 32-9 5-9 10-10 16z"/>
+  <g fill="#b477d9"><circle cx="14" cy="8" r="3.5"/><circle cx="50" cy="7" r="2.8"/><circle cx="59" cy="17" r="2"/></g>
+</svg>

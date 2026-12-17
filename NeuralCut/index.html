@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ICLR 2027 project page for NeuralCut, a data-free framework that learns cut-conditioned neural skinning fields through physics-informed self-supervision.">
+  <meta name="keywords" content="reduced-order cut simulation, cut-conditioned neural skinning, physics-informed self-supervision, data-free learning">
+  <meta name="color-scheme" content="light">
+  <title>NeuralCut | ICLR 2027</title>
+<meta name="theme-color" content="#fbfbfd">
+<link rel="icon" href="assets/neuralcut-mark.svg">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="x-logo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 2h6.9l5.61 7.51L20 2h2.36l-7.78 9 8.25 11h-6.9l-6.01-8.03L3 22H.63l8.22-9.52zM4.52 3.75l12.31 16.5h2.48L7.01 3.75z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8Q6 2.7 8 3.8L20 11Q21.6 12 20 13L8 20.2Q6 21.3 6 19.2Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.4" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+
+ </defs>
+</svg>
+<div class="layout">
+<header class="row">
+ <a class="brand" href="https://github.com/zju3dv" aria-label="ZJU3DV on GitHub">
+  <span class="cut-mark" aria-hidden="true"><img src="assets/neuralcut-mark.svg" width="64" height="64" alt=""></span>ZJU3DV
+ </a>
+ <nav class="line" aria-label="Main">
+  <a href="#authors">Authors</a><a href="#demos">Demos</a><a href="#abstract">Abstract</a><a href="#video" class="team">Overview</a><a href="#method" class="team">Method</a>
+  <div class="research">
+   <button id="research-toggle" class="link" type="button" aria-expanded="false" aria-controls="research-links">More Research <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+   <div id="research-links" hidden>
+    <a href="https://zju3dv.github.io/PhysStudio/" target="_blank" rel="noopener">PhysStudio <svg class="ext" aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="https://zju3dv.github.io/PhysSkin/" target="_blank" rel="noopener">PhysSkin <svg class="ext" aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="https://zju3dv.github.io/PhysSkin_plus/" target="_blank" rel="noopener">PhysSkin++ <svg class="ext" aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="https://zju3dv.github.io/MeGAS/" target="_blank" rel="noopener">MeGAS <svg class="ext" aria-hidden="true"><use href="#external"/></svg></a>
+    <a href="https://zju3dv.github.io/DiffWind/" target="_blank" rel="noopener">DiffWind <svg class="ext" aria-hidden="true"><use href="#external"/></svg></a>
+   </div>
+  </div>
+  <a class="link github" href="https://github.com/zju3dv/NeuralCut" target="_blank" rel="noopener" aria-label="NeuralCut code on GitHub">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56l-.01-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.03 1.78 2.72 1.27 3.39.97.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07.74.82 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16l-.01 3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>Code</span>
+  </a>
+ </nav>
+</header>
+<main>
+ <section class="hero" aria-labelledby="title">
+  <div class="intro">
+   <h1 id="title"><img src="assets/images/neuralcut_logo.png" alt="NeuralCut" width="2172" height="724"></h1>
+   <span class="venue conference">ICLR 2027</span>
+   <p>Data-Free Learning of Neural Reduced-Order Cut Simulation</p>
+   <div class="line actions paper-links">
+    <a href="#demos" class="action">Explore demos <svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></a>
+    <a class="link launch" href="https://openreview.net/forum?id=45wFFQOeSK" target="_blank" rel="noopener">OpenReview <svg class="ext"><use href="#external"/></svg></a>
+   </div>
+  </div>
+  <div class="showcase" aria-label="Multi-object cutting demo">
+   <div id="mosaic">
+    <video id="hero-demo" width="1280" height="720" poster="assets/posters/video_fruit_cut2.jpg" src="https://raw.githubusercontent.com/huahuo359/open_access_assets/main/NeuralCut/videos/video_fruit_cut2.mp4" muted loop playsinline preload="metadata" aria-label="NeuralCut fruit cutting"></video>
+    <button id="expand" aria-label="Play fruit cutting in a larger window"><span class="play-over"><svg><use href="#play"/></svg></span></button>
+   </div>
+   <div class="row transport">
+    <button id="toggle" class="icon" aria-label="Pause demo"><svg><use href="#pause"/></svg></button>
+    <progress id="progress" value="0" max="1" aria-label="Demo playback"></progress>
+    <button id="enlarge" class="link">Enlarge <svg class="ext"><use href="#external"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <section id="authors" class="people paper-byline">
+  <div>
+   <h2>Authors</h2>
+   <div class="line sources paper-links">
+    <button type="button" class="link" disabled title="Paper coming soon">Paper <svg class="ext"><use href="#external"/></svg></button>
+    <button type="button" class="link" disabled title="arXiv coming soon">arXiv <svg class="ext"><use href="#external"/></svg></button>
+   </div>
+  </div>
+  <div>
+   <ul class="paper-authors names" aria-label="Authors">
+            <li><a href="https://openreview.net/profile?id=~Yuanhang_Lei1">Yuanhang Lei</a><sup>1,2,*</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Zixuan_Wang70">Zixuan Wang</a><sup>3,*</sup></li>
+            <li><a href="https://openreview.net/profile?id=~BaoFei_Liu1">BaoFei Liu</a><sup>1,*</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Minghao_Feng1">Minghao Feng</a><sup>1</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Caoliwen_Wang1">Caoliwen Wang</a><sup>4</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Peter_Yichen_Chen1">Peter Yichen Chen</a><sup>4</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Siyuan_Huang2">Siyuan Huang</a><sup>2</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Ruizhen_Hu1">Ruizhen Hu</a><sup>5</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Hujun_Bao1">Hujun Bao</a><sup>1</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Zhaopeng_Cui1">Zhaopeng Cui</a><sup>1,†</sup></li>
+          </ul>
+          <ol class="paper-affiliations" aria-label="Affiliations">
+            <li><sup>1</sup> State Key Laboratory of CAD&amp;CG, Zhejiang University</li>
+            <li><sup>2</sup> Beijing Institute for General Artificial Intelligence (BIGAI)</li>
+            <li><sup>3</sup> Tianjin University</li>
+            <li><sup>4</sup> University of British Columbia (UBC)</li>
+            <li><sup>5</sup> Shenzhen University</li>
+          </ol>
+          <p class="paper-author-notes"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Corresponding author</span></p>
+  </div>
+ </section>
+ <section id="teaser" aria-label="NeuralCut teaser">
+  <div class="player-frame">
+   <video id="teaser-clip" width="2560" height="1040" muted loop playsinline preload="metadata" poster="assets/images/teaser_overview_poster.jpg" src="https://raw.githubusercontent.com/huahuo359/open_access_assets/main/NeuralCut/videos/teaser_overview.mp4" aria-label="NeuralCut teaser"></video>
+  </div>
+  <div class="row teaser-controls">
+   <button class="icon" id="teaser-motion" aria-label="Pause teaser"><svg><use href="#pause"/></svg></button>
+   <button class="link" id="teaser-enlarge">Enlarge <svg class="ext"><use href="#external"/></svg></button>
+  </div>
+ </section>
+ <section id="demos" aria-labelledby="galleryTitle">
+  <div class="bar">
+   <h2 id="galleryTitle">Demos</h2>
+   <div class="tabs last" role="group" aria-label="Filter demos">
+    <button class="tab" data-group="all" aria-pressed="true">All</button>
+    <button class="tab" data-group="featured" aria-pressed="false">Featured</button>
+    <button class="tab" data-group="interactive" aria-pressed="false">Interactive</button>
+    <button class="tab" data-group="robot" aria-pressed="false">Robot</button>
+   </div>
+   <button id="motion" class="icon" aria-label="Pause previews"><svg><use href="#pause"/></svg></button>
+  </div>
+  <div id="gallery">
+   <div id="featured" class="project grid" role="group" aria-label="Featured demos"></div>
+   <div id="collections"></div>
+  </div>
+  <noscript>Enable JavaScript to browse the demos.</noscript>
+ </section>
+ <section class="people" id="abstract">
+  <h2>Abstract</h2>
+  <div class="abstract-copy">
+          <p>Cutting deformable objects is common in daily life, but the resulting displacement discontinuities pose significant challenges for reduced-order simulation. We introduce NeuralCut, a novel data-free learning framework for reduced-order cut simulation of deformable 3D objects. NeuralCut uses neural skinning to represent full-space deformation in a compact subspace. To represent cut-induced displacement discontinuities, we develop a geometry-derived lifting-and-restriction formulation that augments spatial coordinates with a cut-dependent scalar lifting coordinate. This coordinate separates opposite sides of the cut while smoothly vanishing at its boundary, enabling discontinuous deformation across the cut and continuous deformation at the boundary. We learn the skinning fields through physics-informed self-supervision without costly full-space simulation trajectories. Our training objective minimizes expected potential energy estimated by cut-aware Monte Carlo importance sampling, promotes distinct weights across the cut through a cross-side jump constraint, and encourages orthogonality among the skinning weight functions. Experiments demonstrate real-time reduced-order cut simulation across diverse 3D objects and cut configurations, supporting both meshes and Gaussian splats. We further demonstrate NeuralCut in robot interaction simulation. Moreover, coupling NeuralCut with a transformer-based model enables cross-object generalization of cut-conditioned neural skinning.</p>
+        </div>
+ </section>
+ <section class="people" id="video">
+  <h2>Overview Video</h2>
+  <div class="player-frame">
+   <video id="overview" controls playsinline preload="metadata" poster="assets/images/overview_poster.jpg" src="https://raw.githubusercontent.com/huahuo359/open_access_assets/main/NeuralCut/videos/overview.mp4" aria-label="NeuralCut overview video"></video>
+   <button id="overview-retry" type="button" hidden>Retry video</button>
+  </div>
+ </section>
+ <section class="people" id="method">
+  <h2>Method</h2>
+  <div><h3>Cut-Conditioned Neural Skinning</h3>
+   <p class="section-intro">
+          We augment the 3D spatial coordinates with a cut-dependent scalar lifting coordinate to represent cut-induced displacement discontinuities. The neural field maps the lifted input to cut-conditioned neural skinning modes. A physics-informed self-supervised learning strategy optimizes the neural field under physical, cross-side jump, and orthogonal constraints, enabling real-time reduced-order cut simulation under varying cut configurations.
+        </p>
+
+        <figure class="method-figure">
+          <img src="assets/images/pipeline.png" alt="NeuralCut pipeline for cut-surface lifting, physics-informed self-supervision, and reduced-order simulation">
+        </figure>
+
+        <p><strong>Cut-surface lifting and restriction.</strong> A scalar lifting coordinate separates opposite cut sides and smoothly vanishes at the boundary of a finite cut.</p>
+<p><strong>Physics-informed self-supervision.</strong> Cut-aware potential-energy estimation, orthogonality, and a cross-side jump constraint learn the fields in a data-free manner.</p>
+<p><strong>Neural reduced-order dynamics.</strong> Affine skinning handles define a compact deformation subspace for real-time implicit integration.</p>
+  </div>
+ </section>
+</main>
+<footer class="row">
+ <div class="line"><span>NeuralCut · ICLR 2027</span><a href="#video">Overview Video</a></div>
+ <a class="link" href="#top">Back to top <svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a>
+</footer>
+</div>
+<dialog aria-labelledby="videoTitle">
+ <div class="row"><div id="videoTitle"></div><div class="controls">
+  <button class="icon" id="prev" aria-label="Previous scene"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+  <button class="icon" id="next" aria-label="Next scene"><svg><use href="#arrow"/></svg></button>
+  <button class="icon" id="close" aria-label="Close video" autofocus><svg><use href="#cross"/></svg></button>
+ </div></div>
+ <div class="player-frame"><video id="player" controls playsinline preload="none"></video></div>
+ <p id="error" hidden>Video unavailable. Open the MP4 link below.</p>
+ <div class="row" id="details">
+  <span>NeuralCut</span>
+  <a id="file" class="link" target="_blank" rel="noopener">MP4 <svg class="ext"><use href="#external"/></svg></a>
+ </div>
+</dialog>
+<script src="assets/site.js"></script>
+</body>
+</html>

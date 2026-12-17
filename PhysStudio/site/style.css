@@ -196,3 +196,21 @@ h1 img{display:block;width:97%;height:auto;margin-left:-3%}
 #physskin .project-info,#megas .project-info,#diffwind .project-info{flex-wrap:wrap;row-gap:7px}
 @media(max-width:590px){#openOverview{margin-right:9px;font-size:12px}#tracks{gap:4px}#tracks button{width:18px}#position{margin-right:1px}.transport .icon{width:29px}}
 @media(max-width:370px){#position{display:none}}
+
+/* Citation */
+.citation-body{min-width:0}
+.bib-panel{margin-top:22px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f3f5fa}
+.bib-tools{padding:10px 18px;border-bottom:1px solid var(--line);background:#fff;font-size:14px;font-weight:550}
+.bib-tools .link{gap:7px;min-height:32px}
+.bib-tools svg{color:var(--accent);width:17px;height:17px}
+.bib-tools button{color:var(--accent)}
+.bib-tools button:hover{text-decoration:underline;text-underline-offset:4px}
+.bib-panel pre{margin:0;padding:18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.bib-panel code{font:clamp(13px,1vw,15px)/1.68 var(--mono);color:#202941}
+@media(max-width:960px){.bib-panel pre{white-space:pre-line}}
+@media(max-width:760px){
+ .bib-tools{padding:8px 11px;font-size:13px}
+ .bib-panel pre{padding:14px 12px}
+ .bib-panel code{font-size:12px}
+}
+@media(max-width:400px){nav{gap:11px}.bib-tools .link{gap:4px}.bib-tools{font-size:12px}}

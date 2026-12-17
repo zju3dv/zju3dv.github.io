@@ -374,3 +374,30 @@ modal.onclick=e=>{
 modal.onclose=()=>{
   player.pause();player.removeAttribute('src');player.removeAttribute('poster');player.load();refresh();
 };
+
+// Keep the displayed source selectable even without clipboard permission.
+const copyBib = document.querySelector('#copy-bib');
+const entry = document.querySelector('#bibtex');
+if (location.protocol === 'file:') {
+  const download = document.querySelector('#citation a[download]');
+  download.download = 'PhysStudio.bib';
+  download.href = URL.createObjectURL(new Blob([entry.textContent + '\n'], {type:'text/plain'}));
+}
+let copyReset;
+copyBib.hidden = false;
+copyBib.addEventListener('click', async () => {
+  const label = copyBib.querySelector('span');
+  clearTimeout(copyReset);
+  try {
+    await navigator.clipboard.writeText(entry.textContent);
+    label.textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(entry);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = 'Text selected';
+  }
+  copyReset = setTimeout(() => { label.textContent = 'Copy BibTeX'; }, 2200);
+});

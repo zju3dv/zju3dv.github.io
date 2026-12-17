@@ -1,7 +1,6 @@
 
 @font-face{font-family:DM;src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Instrument;src:url(fonts/instrument-serif.woff2) format("woff2");font-display:swap}
-:root{--paper:#fbfbfd;--ink:#151826;--tone:#565b69;--line:#dadce3;--accent:#3155ce;--display:Instrument,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--gap:clamp(14px,1.45vw,25px)}
+:root{--paper:#fbfbfd;--ink:#151826;--tone:#565b69;--line:#dadce3;--accent:#3155ce;--display:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--gap:clamp(14px,1.45vw,25px)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body,h1,h2,h3,p,figure{margin:0}
@@ -26,7 +25,7 @@ nav{gap:clamp(22px,2.7vw,52px);font-weight:520;font-size:15px;letter-spacing:-.0
 .github{padding-left:clamp(20px,2.4vw,42px);border-left:1px solid #d6d9e1;gap:9px}
 .github svg{width:21px;height:21px}
 .hero{display:grid;grid-template-columns:43fr 57fr;align-items:center;padding:clamp(48px,4.35vw,78px) 0 clamp(56px,4.8vw,84px)}
-h1,h2{font:400 1em/1 var(--display);letter-spacing:-.04em}
+h1{font-size:1em;line-height:1}
 .intro p{width:89%;max-width:20.7em;margin:24px 0 34px;color:#464c5c;font-size:clamp(18px,1.56vw,25px);line-height:1.44;letter-spacing:-.024em;text-wrap:balance}
 .actions{gap:clamp(18px,2.2vw,42px);font-size:15px;font-weight:550;letter-spacing:-.015em}
 .action{gap:10px;padding:15px 23px;border-radius:50px;background:var(--accent);color:white;transition:background .2s}
@@ -36,7 +35,7 @@ h1,h2{font:400 1em/1 var(--display);letter-spacing:-.04em}
 .play-over{position:absolute;display:grid;place-items:center;top:50%;left:50%;border-radius:50%;width:54px;height:54px;background:var(--paper);color:var(--ink);transform:translate(-50%,-40%);opacity:0;transition:opacity .2s,transform .25s;z-index:1}
 button:hover>.play-over,button:focus-visible>.play-over{opacity:1;transform:translate(-50%,-50%)}
 .bar{position:sticky;top:0;z-index:3;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:28px;padding:19px 0}
-h2{font-size:clamp(44px,4vw,65px)}
+h2{font:400 clamp(37px,3.55vw,56px)/1.1 var(--display);letter-spacing:-.018em}
 #total{font:500 13px/1 var(--mono);color:var(--accent);vertical-align:top;letter-spacing:0;margin: .6em 0 0 .6em;display:inline-block}
 .tabs{gap:clamp(16px,1.75vw,32px);margin-left:auto}
 .tab{position:relative;padding:8px 0;white-space:nowrap;font-size:15px;font-weight:510;color:var(--tone);letter-spacing:-.015em}

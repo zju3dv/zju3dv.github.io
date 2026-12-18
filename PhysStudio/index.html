@@ -70,6 +70,32 @@
    </div>
   </div>
   <div id="searchBox" hidden><input type="search" id="query" placeholder="Search projects and scenes" aria-label="Search projects and scenes"><button class="icon" aria-label="Close search"><svg><use href="#cross"/></svg></button></div>
+  <section id="simulator" aria-label="PhysSkin × NeDO interactive simulator">
+   <div id="simPreview">
+    <div class="sim-copy">
+     <div class="sim-label"><img src="simulator/assets/superskin.webp" alt="SuperSkin" width="124" height="47"><span>Interactive simulator</span></div>
+     <h3>PhysSkin <span>×</span> NeDO</h3>
+     <p>Pull a soft toy, change its drop height, or send a gust of wind through the poppies.</p>
+     <a class="action" id="simLaunch" href="simulator/index.html#lulu" data-try="lulu" aria-controls="simLive">Try it live <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="sim-stage">
+     <video id="simFilm" width="1440" height="560" muted loop playsinline preload="none" poster="site/simulator.webp" data-file="site/simulator.mp4" aria-hidden="true"></video>
+     <a href="simulator/index.html#dino" data-try="dino" aria-label="Try Round Hatchling"><span>Dino</span></a>
+     <a href="simulator/index.html#lulu" data-try="lulu" aria-label="Try LuLu"><span>LuLu</span></a>
+     <a href="simulator/index.html#flowers" data-try="flowers" aria-label="Try wind on Iceland poppies"><span>Iceland poppies</span></a>
+    </div>
+   </div>
+   <div id="simLive" hidden>
+    <div class="sim-header row">
+     <img src="simulator/assets/superskin.webp" alt="SuperSkin" width="124" height="47" loading="lazy">
+     <div class="line">
+      <a class="link" id="simExternal" href="simulator/index.html" rel="noopener" target="_blank">Open in new tab <svg class="ext"><use href="#external"/></svg></a>
+      <button class="icon" id="simClose" title="Close simulator" aria-label="Close simulator"><svg><use href="#cross"/></svg></button>
+     </div>
+    </div>
+    <div id="simMount"></div>
+   </div>
+  </section>
   <div id="gallery"></div>
   <p id="noResults" hidden>No demos found. <button>Show all demos</button></p>
   <noscript><a href="https://github.com/zju3dv/PhysStudio#readme">Browse the gallery on GitHub</a></noscript>

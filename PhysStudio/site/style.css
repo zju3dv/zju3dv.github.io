@@ -213,3 +213,52 @@ h1 img{display:block;width:97%;height:auto;margin-left:-3%}
  .bib-panel code{font-size:12px}
 }
 @media(max-width:400px){nav{gap:11px}.bib-tools .link{gap:4px}.bib-tools{font-size:12px}}
+
+/* Embedded PhysSkin × NeDO demo */
+#simulator{margin-top:clamp(20px,2.25vw,36px);scroll-margin-top:108px}
+#simPreview{isolation:isolate;background:#f6f4f0;display:grid;grid-template-columns:40fr 60fr;align-items:center;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px #493e2610}
+.sim-copy{padding:clamp(15px,1.55vw,31px) 0 clamp(21px,2vw,36px) clamp(22px,3.35vw,64px);position:relative;}
+.sim-label{display:flex;align-items:center;gap:clamp(10px,1.1vw,18px);color:#515668;font-size:clamp(12px,1vw,16px);font-weight:540;letter-spacing:-.01em}
+.sim-label img{mix-blend-mode:multiply;display:block;width:clamp(107px,9.5vw,156px);height:auto;margin-left:-.42em}
+.sim-label span{border-left:1px solid #22283d38;padding-left:clamp(10px,1.1vw,18px);line-height:1.25}
+.sim-copy h3{font-size:clamp(30px,2.95vw,50px);font-weight:645;letter-spacing:-.055em;margin:8px 0 10px;line-height:1.13}
+.sim-copy h3 span{font-weight:410;color:var(--accent)}
+.sim-copy p{font-size:clamp(15px,1.19vw,20px);line-height:1.48;letter-spacing:-.017em;color:#494e5e;max-width:23em;text-wrap:pretty}
+#simLaunch{margin-top:clamp(16px,1.5vw,25px);display:inline-flex;padding:11px 20px;gap:17px;font-size:15px;font-weight:560;background:var(--ink);color:white}
+#simLaunch:hover{background:var(--accent)}
+#simLaunch svg{width:18px;height:18px;transition:transform .2s}
+#simLaunch:hover svg{transform:translateX(3px)}
+.sim-stage{display:grid;grid-template-columns:repeat(3,1fr);position:relative;min-width:0;isolation:isolate;margin-right:2.45%}
+.sim-stage video{pointer-events:none;grid-column:1/-1;grid-row:1;display:block;width:100%;height:auto;aspect-ratio:18 / 7;mask-image:linear-gradient(to right,transparent,#000 6%,#000 95%,transparent),linear-gradient(transparent,#000 7%,#000 91%,transparent);mask-composite:intersect}
+.sim-stage a{position:relative;z-index:1;grid-row:1;border-radius:14px;outline-offset:-5px}
+.sim-stage a:nth-of-type(1){grid-column:1}
+.sim-stage a:nth-of-type(2){grid-column:2}
+.sim-stage a:nth-of-type(3){grid-column:3}
+.sim-stage span{position:absolute;left:50%;bottom:5%;transform:translate(-50%,5px);opacity:0;transition:opacity .18s,transform .22s;padding:5px 12px;border-radius:20px;white-space:nowrap;background:#151826e8;color:white;font-size:13px}
+.sim-stage a:is(:hover,:focus-visible) span{opacity:1;transform:translate(-50%,0)}
+#simLive{border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.sim-header{padding:5px clamp(10px,1.6vw,24px);background:#fff;border-bottom:1px solid var(--line)}
+.sim-header img{display:block;margin-left:-5px}
+.sim-header .line{gap:18px;font-size:14px;font-weight:530}
+.sim-header .ext{color:var(--accent)}
+#simClose{border:1px solid #d8dce6;width:34px;height:34px}
+#simMount iframe{display:block;width:100%;height:clamp(506px,42vw,632px);border:none}
+@media(max-width:990px){
+ .sim-copy{padding-left:22px}.sim-copy p{font-size:14px}.sim-copy h3{font-size:28px}
+ #simulator{scroll-margin-top:125px}
+ #simLaunch{font-size:14px;padding:10px 17px}
+ #simMount iframe{height:578px}
+}
+@media(max-width:760px){
+ #simPreview{grid-template-columns:1fr;position:relative}
+ .sim-copy{text-align:center;padding:16px 18px 0}
+ .sim-copy p{margin:auto;max-width:25em;text-wrap:balance}
+ .sim-label{justify-content:center}
+ .sim-stage{width:98%;max-width:495px;margin:8px auto 12px}
+ .sim-stage span{font-size:11px;padding:4px 8px}
+ .sim-header img{width:100px;height:auto}
+ .sim-header .line{font-size:12px;gap:9px}
+ #simClose{height:30px;width:30px}
+ #simMount iframe{height:640px}
+}
+@media(max-width:360px){.sim-header img{width:85px}.sim-header .line{gap:6px;font-size:11px}}

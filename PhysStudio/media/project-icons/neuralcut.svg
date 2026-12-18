@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="NeuralCut">
+<defs>
+ <radialGradient id="rind" gradientUnits="userSpaceOnUse" cx="-18" cy="-22" r="70">
+  <stop stop-color="#ffda43"/><stop offset=".3" stop-color="#ff9411"/><stop offset=".68" stop-color="#ff5105"/><stop offset=".91" stop-color="#eb2906"/><stop offset="1" stop-color="#bd2b0e"/>
+ </radialGradient>
+ <linearGradient id="leafTint" x1="0" x2="1" y1="0" y2=".6">
+  <stop stop-color="#b2e956"/><stop offset=".56" stop-color="#3cb777"/><stop offset="1" stop-color="#006e57"/>
+ </linearGradient>
+ <linearGradient id="rim" x2="0" y2="1">
+  <stop stop-color="#ffaf0c"/><stop offset=".5" stop-color="#ff6b04"/><stop offset="1" stop-color="#d73104"/>
+ </linearGradient>
+ <linearGradient id="pulp" x1="0" y1="0" x2="1" y2=".28">
+  <stop stop-color="#ffcc1e"/><stop offset=".58" stop-color="#ff9b03"/><stop offset="1" stop-color="#ff6202"/>
+ </linearGradient>
+ <linearGradient id="flash" x1="0" x2="0" y1="0" y2="1">
+  <stop stop-color="#04ccff" stop-opacity="0"/><stop offset=".5" stop-color="#00a4f5"/><stop offset="1" stop-color="#1936ae"/>
+ </linearGradient>
+ <clipPath id="skin"><path d="M0 -43.5 A43.5 43.5 0 0 0 0 43.5 Z"/></clipPath>
+ <g id="mesh" fill="none" stroke="#fffcde" stroke-width="1.25" stroke-opacity=".68" stroke-linejoin="round">
+  <path d="M-47 -10 -25 -23 -3 -46 M-47 -10 -34 7 -25 -23 -9 -3 -34 7 -22 27 -9 -3 0 21 -22 27 -1 47 M-25 -23 0 -21 -9 -3 0 0 M-34 7 -49 16 M-22 27 -41 30"/>
+  <path d="M-34 7 -25 -23 -9 -3Z" fill="#fff8bb" fill-opacity=".14" stroke="none"/>
+  <path d="M-22 27 -34 7 -9 -3Z" fill="#c33000" fill-opacity=".13" stroke="none"/>
+  <g fill="#fffbd5" stroke="none">
+   <circle cx="-25" cy="-23" r="2.8"/><circle cx="-34" cy="7" r="2.2"/>
+   <circle cx="-9" cy="-3" r="2.65"/><circle cx="-22" cy="27" r="2.4"/>
+  </g>
+ </g>
+</defs>
+
+<g transform="translate(62 65) rotate(35)">
+ <g id="orange">
+  <g id="left" transform="translate(-14 0)">
+   <path d="M0 -43.5 A43.5 43.5 0 0 0 0 43.5 Z" fill="url(#rind)"/>
+   <g clip-path="url(#skin)"><use href="#mesh"/></g>
+   <g transform="translate(-27 -32)"><g id="leaf">
+    <path d="M0 1 Q-16 5 -31 0 Q-26 -17 -9 -13 Q-2 -11 0 1" fill="url(#leafTint)"/>
+    <path d="M0 1 Q-17 -2 -31 0 Q-12 9 0 1" fill="#00885f"/>
+    <path d="M-25 -2 Q-10 -6 0 1 Q-10 -3 -25 -2" fill="#edff83"/>
+   </g></g>
+  </g>
+  <g id="right" transform="translate(19 0)">
+   <path d="M-.4 -43.5 A43.5 43.5 0 0 1 -.4 43.5 Z" fill="url(#rind)"/>
+   <g clip-path="url(#skin)" opacity=".8" transform="scale(-1 -1)"><use href="#mesh"/></g>
+   <g id="face" transform="scale(.51 1)">
+    <circle r="43.5" fill="url(#rim)"/>
+    <circle r="39" fill="#fff7cc"/>
+  <g transform="rotate(6)">
+   <path d="M8 -1.3 L28 -9.6 Q32 -11.2 34 -7.7 A35 35 0 0 1 34 7.7 Q32 11.2 28 9.6 L8 1.3 Q5 0 8 -1.3Z" fill="url(#pulp)"/>
+   <path d="M19 -2 Q28 -6 31 -4 Q29 -1 19 -2" fill="#fff9b0" opacity=".56"/>
+  </g>
+  <g transform="rotate(51)">
+   <path d="M8 -1.3 L28 -9.6 Q32 -11.2 34 -7.7 A35 35 0 0 1 34 7.7 Q32 11.2 28 9.6 L8 1.3 Q5 0 8 -1.3Z" fill="url(#pulp)"/>
+   <path d="M19 -2 Q28 -6 31 -4 Q29 -1 19 -2" fill="#fff9b0" opacity=".56"/>
+  </g>
+  <g transform="rotate(96)">
+   <path d="M8 -1.3 L28 -9.6 Q32 -11.2 34 -7.7 A35 35 0 0 1 34 7.7 Q32 11.2 28 9.6 L8 1.3 Q5 0 8 -1.3Z" fill="url(#pulp)"/>
+   <path d="M19 -2 Q28 -6 31 -4 Q29 -1 19 -2" fill="#fff9b0" opacity=".56"/>
+  </g>
+  <g transform="rotate(141)">
+   <path d="M8 -1.3 L28 -9.6 Q32 -11.2 34 -7.7 A35 35 0 0 1 34 7.7 Q32 11.2 28 9.6 L8 1.3 Q5 0 8 -1.3Z" fill="url(#pulp)"/>
+   <path d="M19 -2 Q28 -6 31 -4 Q29 -1 19 -2" fill="#fff9b0" opacity=".56"/>
+  </g>
+  <g transform="rotate(186)">
+   <path d="M8 -1.3 L28 -9.6 Q32 -11.2 34 -7.7 A35 35 0 0 1 34 7.7 Q32 11.2 28 9.6 L8 1.3 Q5 0 8 -1.3Z" fill="url(#pulp)"/>
+   <path d="M19 -2 Q28 -6 31 -4 Q29 -1 19 -2" fill="#fff9b0" opacity=".56"/>
+  </g>
+  <g transform="rotate(231)">
+   <path d="M8 -1.3 L28 -9.6 Q32 -11.2 34 -7.7 A35 35 0 0 1 34 7.7 Q32 11.2 28 9.6 L8 1.3 Q5 0 8 -1.3Z" fill="url(#pulp)"/>
+   <path d="M19 -2 Q28 -6 31 -4 Q29 -1 19 -2" fill="#fff9b0" opacity=".56"/>
+  </g>
+  <g transform="rotate(276)">
+   <path d="M8 -1.3 L28 -9.6 Q32 -11.2 34 -7.7 A35 35 0 0 1 34 7.7 Q32 11.2 28 9.6 L8 1.3 Q5 0 8 -1.3Z" fill="url(#pulp)"/>
+   <path d="M19 -2 Q28 -6 31 -4 Q29 -1 19 -2" fill="#fff9b0" opacity=".56"/>
+  </g>
+  <g transform="rotate(321)">
+   <path d="M8 -1.3 L28 -9.6 Q32 -11.2 34 -7.7 A35 35 0 0 1 34 7.7 Q32 11.2 28 9.6 L8 1.3 Q5 0 8 -1.3Z" fill="url(#pulp)"/>
+   <path d="M19 -2 Q28 -6 31 -4 Q29 -1 19 -2" fill="#fff9b0" opacity=".56"/>
+  </g>
+
+    <circle r="3.9" fill="#ffe398"/>
+   </g>
+  </g>
+ </g>
+ <g id="juice" opacity="0" fill="#ff9500">
+  <circle cx="3" cy="-54" r="3.1"/><circle cx="-6" cy="-48" r="1.8"/>
+  <circle cx="3" cy="49" r="2"/><circle cx="-6" cy="55" r="3"/>
+ </g>
+ <g id="blade" opacity="0">
+  <path d="M0 -97 Q-14 -24 0 7 Q11 -13 0 -97" fill="url(#flash)"/>
+  <path d="M0 -91 Q-6 -17 0 4 Q5 -10 0 -91" fill="white"/>
+  <path d="M0 -18 3 -6 13 -3 3 0 0 13 -3 0 -13 -3 -3 -6Z" fill="white"/>
+ </g>
+</g>
+</svg>

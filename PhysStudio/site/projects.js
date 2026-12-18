@@ -33,6 +33,34 @@ const projects = [
     "icon": "physskin"
   },
   {
+    "id": "neuralcut",
+    "title": "NeuralCut",
+    "venue": "ICLR 2027",
+    "description": "NeuralCut uses PhysSkin-style reduced-order simulation for real-time cutting of deformable objects.",
+    "clips": [
+      [
+        "video_fruit_cut2",
+        "Multi-object cutting",
+        "https://raw.githubusercontent.com/huahuo359/open_access_assets/main/NeuralCut/videos/video_fruit_cut2.mp4"
+      ],
+      [
+        "video_character_cut",
+        "Character cutting",
+        "https://raw.githubusercontent.com/huahuo359/open_access_assets/main/NeuralCut/videos/video_character_cut.mp4"
+      ],
+      [
+        "video_curved_cut",
+        "Curved cutting",
+        "https://raw.githubusercontent.com/huahuo359/open_access_assets/main/NeuralCut/videos/video_curved_cut.mp4"
+      ]
+    ],
+    "group": "Motion",
+    "reference": "https://openreview.net/forum?id=45wFFQOeSK",
+    "homepage": "https://zju3dv.github.io/NeuralCut/",
+    "code": "https://github.com/zju3dv/NeuralCut",
+    "icon": "neuralcut"
+  },
+  {
     "id": "megas",
     "title": "MeGAS",
     "venue": "ECCV 2026",

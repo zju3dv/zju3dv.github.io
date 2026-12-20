@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Hydraulic press">
+<rect x="1" y="1" width="46" height="46" rx="12" fill="#182838"/>
+<path fill="#b5cdda" d="M19 5h10v8H19zM7 37h34v5H7z"/>
+<path fill="#f4ad46" d="M7 12h34v9H7z"/>
+<path fill="#243748" d="M9 19l4-5h5l-4 5zm10 0 4-5h5l-4 5zm10 0 4-5h5l-4 5z"/>
+<path fill="#ff705c" d="M13 23h22l-5 4 6 3-5 5H17l-5-5 6-3z"/>
+<path d="M15 30l10-2 7 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+</svg>

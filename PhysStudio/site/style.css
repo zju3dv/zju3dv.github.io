@@ -262,3 +262,7 @@ h1 img{display:block;width:97%;height:auto;margin-left:-3%}
  #simMount iframe{height:640px}
 }
 @media(max-width:360px){.sim-header img{width:85px}.sim-header .line{gap:6px;font-size:11px}}
+
+#hydraulic_press .clip{aspect-ratio:1}
+dialog:has(#player[src*="/hydraulic_press/"]){width:min(94vw,max(340px,calc(100dvh - 150px)))}
+#player[src*="/hydraulic_press/"]{aspect-ratio:1;max-height:calc(100dvh - 150px)}

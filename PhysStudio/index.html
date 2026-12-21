@@ -62,7 +62,7 @@
  </section>
  <section id="demos" aria-labelledby="galleryTitle">
   <div class="bar">
-   <h2 id="galleryTitle">Demos<sup id="total" aria-live="polite">93</sup></h2>
+   <h2 id="galleryTitle">Demos<sup id="total" aria-live="polite">95</sup></h2>
    <div class="tabs" aria-label="Filter by topic" role="group"></div>
    <div class="tools">
     <button id="find" class="icon" aria-label="Search demos" title="Search demos" aria-expanded="false" aria-controls="searchBox"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
@@ -70,6 +70,34 @@
    </div>
   </div>
   <div id="searchBox" hidden><input type="search" id="query" placeholder="Search projects and scenes" aria-label="Search projects and scenes"><button class="icon" aria-label="Close search"><svg><use href="#cross"/></svg></button></div>
+  <section id="deformation-transfer" aria-label="Deformation Transfer">
+   <div id="transferPreview">
+    <div class="sim-copy">
+     <div class="sim-label"><img src="simulator/assets/superskin.webp" alt="SuperSkin" width="124" height="47"><span>Interactive demo</span></div>
+     <h3>Deformation Transfer</h3>
+     <p>Drag the source to deform the target in real time.</p>
+     <div class="pair-picker" role="group" aria-label="Choose objects for Deformation Transfer">
+      <label><img alt="" src="simulator/assets/lulu.webp"><span>Source</span><b>LuLu</b><select aria-label="Source object" id="transferSource"></select></label>
+      <button type="button" aria-label="Swap source and target" title="Swap objects" id="pairSwap"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg></button>
+      <label><img alt="" src="simulator/assets/spiderman.webp"><span>Target</span><b>Spider-Man</b><select aria-label="Target object" id="transferTarget"></select></label>
+     </div>
+     <a class="action" id="transferLaunch" href="deformation_transfer/index.html" data-try="transfer" aria-controls="transferLive">Try it live <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <a class="transfer-stage" href="deformation_transfer/index.html" data-try="transfer" aria-label="Try transferring LuLu’s motion to Chibi Spider-Man" aria-controls="transferLive">
+     <video id="transferFilm" width="1260" height="472" muted loop playsinline preload="none" poster="site/transfer.webp" data-file="site/transfer.mp4" aria-hidden="true"></video>
+    </a>
+   </div>
+   <div id="transferLive" hidden>
+    <div class="sim-header row">
+     <img src="simulator/assets/superskin.webp" alt="SuperSkin" width="124" height="47" loading="lazy">
+     <div class="line">
+      <a class="link" id="transferExternal" href="deformation_transfer/index.html" rel="noopener" target="_blank">Open in new tab <svg class="ext"><use href="#external"/></svg></a>
+      <button class="icon" id="transferClose" title="Close deformation transfer" aria-label="Close deformation transfer"><svg><use href="#cross"/></svg></button>
+     </div>
+    </div>
+    <div id="transferMount"></div>
+   </div>
+  </section>
   <section id="simulator" aria-label="PhysSkin × NeDO interactive simulator">
    <div id="simPreview">
     <div class="sim-copy">

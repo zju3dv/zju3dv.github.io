@@ -34,7 +34,7 @@ const comparisons = [
   ["fcb4c405-6224-53f6-a9dd-316b63db2979", "Railway bridge"],
 ];
 
-const version = "e3a7276b3e150f9bd856cdc5eafec5c58bd905dd";
+const version = "d85ea2ed1d2b403527f39aa206f2b9625136b3ef";
 const roots = [
   "https://cdn.jsdelivr.net/gh/yunzhiy/project_page_assets@" + version + "/view4d/",
   "https://raw.githubusercontent.com/yunzhiy/project_page_assets/" + version + "/view4d/"

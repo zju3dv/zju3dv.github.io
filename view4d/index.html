@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>View4D: Synchronized Multi-View Video Generation in the Open World</title>
+  <meta name="description" content="View4D creates synchronized multi-view videos along dynamic camera trajectories given an input video.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="View4D: Synchronized Multi-View Video Generation in the Open World">
+  <meta property="og:description" content="Generate synchronized videos from multiple moving viewpoints using a single input video.">
+  <meta property="og:image" content="https://zju3dv.github.io/view4d/assets/demo/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://zju3dv.github.io/view4d/">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top">View4D</a>
+      <div class="nav-links">
+        <a href="#demo">Demo</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="#method">Method</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+  <header id="top">
+    <div class="container">
+      <h1>
+        <span class="title-line"><span class="title-name">View4D:</span> <span class="title-sync">Synchronized</span> <span class="title-multi">Multi-View</span></span>
+        <span class="title-line">Video Generation in the Open World</span>
+      </h1>
+      <div class="paper-authors" aria-label="Authors">
+        <span><a href="https://yunzhiy.github.io/">Yunzhi Yan</a><sup>1,2*</sup></span>
+        <span><a href="https://zhenx.me/">Zhen Xu</a><sup>1,2*</sup></span>
+        <span><a href="https://haotongl.github.io/">Haotong Lin</a><sup>2</sup></span>
+        <span>Yifu Zhang<sup>2</sup></span>
+        <span><a href="https://pengsida.net/">Sida Peng</a><sup>1</sup></span>
+        <span>Yi Jiang<sup>2</sup></span>
+        <span><a href="https://xzhou.me/">Xiaowei Zhou</a><sup>1†</sup></span>
+      </div>
+      <div class="paper-affiliations">
+        <span><sup>1</sup> Zhejiang University</span>
+        <span><sup>2</sup> ByteDance Seed</span>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <section id="demo" class="section-card">
+      <h2>Demo</h2>
+      <figure class="demo-film">
+        <video id="demo-video" controls playsinline muted loop preload="metadata" width="1664" height="960"
+               poster="assets/demo/cover.jpg" aria-label="View4D skateboard demo"></video>
+        <figcaption><strong>TL;DR</strong> &nbsp;View4D creates synchronized multi-view videos along dynamic camera trajectories given an input video.</figcaption>
+      </figure>
+    </section>
+
+    <section id="gallery" class="section-card">
+      <h2>Gallery</h2>
+      <div class="player">
+        <video id="gallery-video" muted playsinline loop preload="none" aria-label="Input and synchronized generated views"></video>
+      </div>
+      <div class="case-list" role="group" aria-label="Choose a gallery scene"></div>
+    </section>
+
+    <section id="comparisons" class="section-card">
+      <h2>Comparisons</h2>
+      <div class="player">
+        <div class="video-label">Ours</div>
+        <video id="ours" muted playsinline loop preload="none" aria-label="Ours"></video>
+        <div id="baseline-label" class="video-label"></div>
+        <video id="baseline" muted playsinline loop preload="none" aria-labelledby="baseline-label"></video>
+      </div>
+      <div class="filters" role="group" aria-label="Comparison method">
+        <button data-method="ours_guid" aria-pressed="true">Ours w/ guidance</button>
+        <button data-method="neoverse">Neoverse</button>
+        <button data-method="neoverse_iter">Neoverse w/ iter.</button>
+        <button data-method="trajcrafter">TrajectoryCrafter</button>
+        <button data-method="recammaster">ReCamMaster</button>
+        <button data-method="syncammaster">SynCamMaster</button>
+      </div>
+      <div class="case-list" role="group" aria-label="Choose a comparison scene"></div>
+    </section>
+
+    <section id="method" class="section-card">
+      <h2>Method</h2>
+      <figure class="demo-film">
+        <video id="method-video" poster="assets/pipeline.png"
+               width="2560" height="960" muted loop playsinline controls preload="metadata"
+               aria-label="View4D model architecture and multi-view attention"></video>
+        <figcaption><strong>Model Architecture</strong></figcaption>
+      </figure>
+      <figure class="demo-film">
+        <video id="training-video" poster="assets/training-dataset.jpg"
+               width="1920" height="1080" muted loop playsinline controls preload="none"
+               aria-label="View4D training dataset with synthetic multi-view videos, real-world multi-view images and videos"></video>
+        <figcaption><strong>Training Dataset</strong></figcaption>
+      </figure>
+    </section>
+
+    <section id="abstract" class="section-card">
+      <h2>Abstract</h2>
+      <p>We present View4D, a generative method that synthesizes synchronized multi-view videos with moving cameras from a single input video. Video generation models have recently evolved toward the new paradigm of world models, yet they typically generate scenes along a single camera trajectory. While recent methods explore multi-view video generation in the open world, they remain limited to static cameras. To achieve multi-view videos with camera movement, we propose a multi-view attention module that incorporates camera poses as relative positional encodings to ensure cross-view consistency. We further design an optional geometry-injection module to seamlessly leverage the 3D structures extracted from the input video. Finally, a hybrid training strategy is introduced to effectively integrate synthetic multi-view videos with real-world images and videos. Extensive experiments demonstrate that View4D significantly outperforms existing state-of-the-art methods, achieving superior geometric consistency and visual fidelity on complex in-the-wild videos. Overall, our work marks a crucial step in advancing generative world models—transitioning from single-camera trajectories to synchronized 4D observation under continuous camera motion.</p>
+    </section>
+
+    <section id="bibtex" class="section-card">
+      <h2>BibTeX</h2>
+      <div class="citation-code-wrap">
+        <button id="copy-citation" aria-label="Copy BibTeX citation" aria-live="polite">Copy</button>
+        <pre><code id="citation-code">@misc{yan2026view4d,
+  title  = {{View4D}: Synchronized Multi-View Video Generation in the Open World},
+  author = {Yan, Yunzhi and Xu, Zhen and Lin, Haotong and Zhang, Yifu and
+            Peng, Sida and Jiang, Yi and Zhou, Xiaowei},
+  year   = {2026},
+  note   = {Preprint}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <template id="controls">
+    <div class="controls">
+      <button class="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4v16l13-8z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+      <input type="range" aria-label="Video position" min="0" max="1" step="0.001" value="0">
+      <button class="expand" aria-label="Toggle full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <div class="error" role="status" hidden>Video unavailable. <button>Retry</button></div>
+  </template>
+</body>
+</html>

@@ -297,3 +297,8 @@ button:disabled svg {color:inherit}
   .scene-nav .line {width:100%;justify-content:space-between}
 }
 @media(max-width:370px){#demos .tab {font-size:12px}}
+
+@media (max-width:389px), (min-width:761px) and (max-width:849px) {
+  .actions.paper-links .launch .ext {display:none}
+  .actions.paper-links .action {white-space:nowrap}
+}

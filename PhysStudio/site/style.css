@@ -263,9 +263,9 @@ h1 img{display:block;width:97%;height:auto;margin-left:-3%}
 }
 @media(max-width:360px){.sim-header img{width:85px}.sim-header .line{gap:6px;font-size:11px}}
 
-#hydraulic_press .clip{aspect-ratio:1}
-dialog:has(#player[src*="/hydraulic_press/"]){width:min(94vw,max(340px,calc(100dvh - 150px)))}
-#player[src*="/hydraulic_press/"]{aspect-ratio:1;max-height:calc(100dvh - 150px)}
+#hydraulic_press .clip,.project.square .clip{aspect-ratio:1}
+dialog:has(#player:is([src*="/hydraulic_press/"],[src*="/cube_manipulation/"],[src*="/cables_connectors/"],[src*="/boxes_packaging/"],[src*="/clips_latches/"],[src*="/elastic_fitting/"],[src*="/bag_fasteners/"],[src*="/office_supplies/"],[src*="/adhesion_peeling/"],[src*="/vacuum_suction/"],[src*="/baking/"],[src*="/pneumatic_membranes/"],[src*="/condensation/"],[src*="/non_newtonian/"],[src*="/pipette_lab/"],[src*="/computer_cleaning/"],[src*="/sponge_lab/"],[src*="/paper_lab/"],[src*="/nedo_pillow/"],[src*="/nedo_garments/"])){width:min(94vw,max(340px,calc(100dvh - 150px)))}
+#player:is([src*="/hydraulic_press/"],[src*="/cube_manipulation/"],[src*="/cables_connectors/"],[src*="/boxes_packaging/"],[src*="/clips_latches/"],[src*="/elastic_fitting/"],[src*="/bag_fasteners/"],[src*="/office_supplies/"],[src*="/adhesion_peeling/"],[src*="/vacuum_suction/"],[src*="/baking/"],[src*="/pneumatic_membranes/"],[src*="/condensation/"],[src*="/non_newtonian/"],[src*="/pipette_lab/"],[src*="/computer_cleaning/"],[src*="/sponge_lab/"],[src*="/paper_lab/"],[src*="/nedo_pillow/"],[src*="/nedo_garments/"]){aspect-ratio:1;max-height:calc(100dvh - 150px)}
 
 #transferPreview{background:#f0f3fb;box-shadow:inset 0 0 0 1px #25377d0c}
 #transferPreview h3{font-size:clamp(23px,2.43vw,42px);letter-spacing:-.047em}
@@ -295,3 +295,23 @@ dialog:has(#player[src*="/hydraulic_press/"]){width:min(94vw,max(340px,calc(100d
  .pair-picker label{grid-template-columns:1fr 10px;padding:6px 9px}
  .pair-picker label:after{grid-column:2}
 }
+
+#galleryTitle{white-space:nowrap}
+.tabs{min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media(min-width:961px) and (max-width:1450px){.tabs{gap:15px}.tab{font-size:14px}.bar{gap:18px}}
+@media(min-width:761px) and (max-width:1200px){
+ .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:13px 0 7px}
+ .tabs{width:100%;grid-row:2;grid-column:1/-1;justify-content:space-between}
+ .project{scroll-margin-top:130px}
+}
+
+#openReel{white-space:nowrap;font-size:13px;margin-right:16px;gap:4px;color:var(--accent)}
+#openReel svg{width:13px;height:13px}
+#openReel span{font-variant-numeric:tabular-nums;font-weight:400;color:var(--tone)}
+.transport>.line:first-child{flex:1;min-width:0;margin-right:12px}
+#tracks{flex:1;min-width:0;max-width:calc(18vw + 30px)}
+#tracks button{flex:1;min-width:0}
+@media(max-width:960px){#openReel span,#openOverview .ext{display:none}#openReel,#openOverview{margin-right:10px;font-size:12px}#tracks{gap:4px}}
+@media(max-width:480px),(min-width:761px) and (max-width:850px){#position{display:none}}
+@media(max-width:360px){#openReel svg{display:none}#tracks{gap:3px}.transport>.line:first-child{margin-right:7px}}

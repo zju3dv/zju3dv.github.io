@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Office Supplies">
+<rect x="1" y="1" width="46" height="46" rx="12" fill="#103858"/>
+<path d="M12 30H36L39 37H9ZM18 23Q25 20 19 15A6 6 0 1 1 29 15Q23 20 30 23L34 24V30H14V24Z" stroke="#82e5d8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Cables and Connectors">
+<rect x="1" y="1" width="46" height="46" rx="12" fill="#103858"/>
+<path d="M19 8V17H29V8ZM15 17H33V24Q33 30 25 30H23Q15 30 15 24ZM24 30V35C24 43 10 40 10 32V26M21 13H27" stroke="#82e5d8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

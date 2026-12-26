@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Sponge and Water" color="#ffd16e">
+<rect x="1" y="1" width="46" height="46" rx="12" fill="#124552"/>
+<rect x="6" y="16" width="36" height="22" rx="6" fill="#5dbfae"/><rect x="6" y="13" width="36" height="19" rx="6" fill="currentColor"/><path d="M13 19h1m6 7h1m5-7h1m7 6h1" stroke="#c5873d" stroke-linecap="round" stroke-width="4"/><path d="M34 4q7 9 0 9t0-9M15 34q8 10 0 10t0-10" fill="#9bedff"/>
+</svg>
